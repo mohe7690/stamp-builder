@@ -58,7 +58,7 @@ input[type=range]{width:100%}
 .chip{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;min-height:50px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:14px}
 .chip img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:6px}
 .chip.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
-.chip.add{padding:4px 14px;color:var(--acc);font-weight:600}
+.chip.add{padding:4px 16px;color:var(--acc);font-weight:700;font-size:26px;line-height:1;justify-content:center;min-width:50px}
 .acts{display:flex;gap:8px;margin-bottom:12px}
 .acts button{flex:1;padding:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:14px}
 .lr{display:flex;gap:6px;margin-bottom:6px}.lr input{flex:1;min-width:0}.lr button{flex:0 0 40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font-size:18px}
@@ -187,6 +187,17 @@ main{max-width:1440px!important;padding:18px clamp(14px,2.4vw,34px) 44px!importa
 #crModal .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 13px;font-size:14px;cursor:pointer}
 #crModal .chip.on{background:var(--acc);color:var(--onacc,#fff);border-color:var(--acc)}
 #crModal .ord{font-size:13px;margin:6px 0 0;padding-left:0;list-style:none}#crModal .ord li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)}
+#crModal .paystep{margin:12px 0 4px;font-size:15px;font-weight:700}
+#crModal .paycard{border:2px solid var(--acc);border-radius:12px;padding:10px 12px;margin:6px 0;display:flex;align-items:center;gap:10px}
+#crModal .paycard .pi{flex:1;min-width:0}
+#crModal .paycard .pm{font-size:13px;font-weight:800;color:var(--acc);text-transform:uppercase;letter-spacing:.5px}
+#crModal .paycard .pn{font-size:17px;font-weight:800;color:var(--ink)}
+#crModal .paycard .pnum{font-size:22px;font-weight:800;color:var(--ink);letter-spacing:1px;overflow-wrap:anywhere}
+#crModal .paycard button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700;cursor:pointer}
+#crModal .payplain{font-size:16px;font-weight:700;line-height:1.5;margin:6px 0}
+#crModal .ord li{align-items:center;font-size:15px;font-weight:700}
+#crModal .ord .st{font-weight:800;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,currentColor 15%,transparent);color:#b26a00}
+#crModal .ord .st.ok{color:#1b7a3d}#crModal .ord .st.bad{color:#b3261e}
 #crModal input[type=file]{padding:9px}
 #crModal .adm{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;font-size:13px}#crModal .adm img{max-width:100%;max-height:260px;border-radius:8px;margin:6px 0;display:block}#crModal .adm b{font-size:15px}
 </style>
@@ -287,7 +298,7 @@ label{margin:6px 0 2px}
 <div class="tab off" id="tab3"><div class="card"><h2 class="sh">Help</h2><button type="button" class="sb" id="manBtn">? Manual</button><div id="setAdm" style="display:none"><h2 class="sh">Admin</h2><button type="button" class="sb" id="setAdm1">Payments waiting</button><button type="button" class="sb" id="setAdm2">Users</button><button type="button" class="sb" id="setAdm3">Global settings</button></div><div id="setAcct" style="display:none"><h2 class="sh">Account</h2><button type="button" class="sb" id="setOut">Sign out</button></div><h2 class="sh">Look</h2><button type="button" class="sb" id="preset">Court seal</button><div id="setRect"><h2 class="sh">Rectangle logo</h2></div><h2 class="sh">Options</h2><div id="setOpt"></div><p class="hint">These settings apply to the stamp you have selected on the Design tab.</p></div></div>
 
 <div class="stamps" id="stamps" aria-label="Your stamps"></div>
-<div class="acts"><button id="dup">Duplicate this stamp</button><button id="del">Delete this stamp</button></div>
+<div class="acts" hidden style="display:none"><button id="dup">Duplicate this stamp</button><button id="del">Delete this stamp</button></div>
 
 <details class="card" id="proj"><summary>Save or open a project file</summary>
   <p class="hint">A project file keeps all your stamps, their settings and their logos in one file. Save it, then open it later or on another phone or computer.</p>
@@ -484,13 +495,13 @@ label{margin:6px 0 2px}
 <p class="mlab" style="display:none">Signed in as <b id="crEmail"></b></p>
 <p style="margin:0 0 10px;font-size:16px">Balance: <b id="crBal2"></b> birr</p>
 <div id="crTopBox"><b>Top up</b>
-<p class="hint">Pick an amount or type your own, from 100 to 20,000 birr.</p>
+<p class="hint">Choose an amount (100 to 20,000 birr).</p>
 <div id="crAmts" class="amts"></div>
-<label class="mlab" for="crAmt">Other amount (birr)</label><input id="crAmt" type="number" inputmode="numeric" min="100" max="20000" step="1" placeholder="Type the amount in birr">
-<p class="hint" id="crPayHow"></p>
-<label class="mlab" for="crTxn">Transaction number <i>or</i> receipt: one is enough</label><input id="crTxn" type="text" autocapitalize="characters" autocomplete="off" placeholder="Transaction number (optional if you attach the receipt)">
-<label class="mlab" for="crFile">Receipt photo or PDF (optional if you typed the number)</label><input id="crFile" type="file" accept="image/*,application/pdf">
-<div class="row2"><button type="button" class="p" id="crSend">Send payment proof</button></div></div>
+<label class="mlab" for="crAmt">Other amount (birr)</label><input id="crAmt" type="number" inputmode="numeric" min="100" max="20000" step="1" placeholder="Amount in birr">
+<p class="paystep">1. Send the money to:</p><div id="crPayHow"></div><p class="paystep">2. Enter the number or attach the receipt. One is enough.</p>
+<label class="mlab" for="crTxn">Transaction number</label><input id="crTxn" type="text" autocapitalize="characters" autocomplete="off" placeholder="Transaction number">
+<label class="mlab" for="crFile">Receipt (photo or PDF)</label><input id="crFile" type="file" accept="image/*,application/pdf">
+<div class="row2"><button type="button" class="p" id="crSend">Send</button></div></div>
 <ul class="ord" id="crOrders"></ul>
 <div class="row2"><button type="button" class="s" id="crRef" style="flex:1">Refresh balance</button><button type="button" class="s" id="crOut">Sign out</button></div>
 <div id="crAdmBox" style="display:none;margin-top:10px"><button type="button" class="s" id="crAdm" style="width:100%">Admin: payments waiting</button><button type="button" class="s" id="crUsr" style="width:100%;margin-top:8px">Admin: users</button><button type="button" class="s" id="crSet" style="width:100%;margin-top:8px">Admin: global settings</button><div id="crAdmList"></div></div>
@@ -525,7 +536,7 @@ label{margin:6px 0 2px}
 <li><b>Rectangle stamp:</b> choose the size, write the lines, and choose the logo position and the dotted cut border.</li>
 <li>Select part of a line and tap <b>B</b>, <b>I</b>, <b>A+</b> or <b>A−</b> to change only that part.</li>
 <li>Amharic and English both work. Use More: Font and size to change the font or upload your own.</li>
-<li><b>Duplicate this stamp</b> and <b>Delete this stamp</b> manage your list of stamps. Tap a stamp in the list to edit it.</li></ul></details>
+<li>The <b>+</b> button in the Stamps list adds a new stamp. Tap a stamp in the list to edit it.</li></ul></details>
 <details><summary>5. Logo</summary>
 <ul><li>Upload your own picture, pick a built-in logo, or open Logos by sector.</li>
 <li>Logo style: Original colors, Grayscale, Solid silhouette, or Halftone dots for photos.</li>
@@ -533,7 +544,7 @@ label{margin:6px 0 2px}
 <li>Under More: Logo cleanup you can crop, remove the background, or detect and edit the subject.</li>
 <li>Save logos you use often to the library. They are kept in this browser.</li></ul></details>
 <details><summary>6. A4 sheet and merge</summary>
-<ol><li>Make all your stamps first (Duplicate this stamp for each new one).</li>
+<ol><li>Make all your stamps first (tap + in the Stamps list for each new one).</li>
 <li>Open the <b>Sheet</b> tab and tick the stamps you want on the page.</li>
 <li>Choose the layout: tight pack, rows, 3 × 3 grid, or cut sheet.</li>
 <li>Tap <b>Preview A4 sheet</b> to check it, then download PDF, Word or PNG sheet.</li></ol>
@@ -609,7 +620,7 @@ function paint(){var i=$("crInfo");if(!i)return;
   var ab=$("crAdmBox");if(ab)ab.style.display=(sess&&isAdm)?"block":"none";var tb=$("crTopBox");if(tb)tb.style.display=(sess&&isAdm)?"none":"block";var oo=$("crOrders");if(oo&&sess&&isAdm)oo.innerHTML=""}
 function say(t,c){var m=$("crMsg");m.className="hint"+(c?" "+c:"");m.textContent=t}
 function open(need,note){var m=$("crModal");paint();
-  $("crNeed").textContent=(sess&&need)?"You need "+fmt(need)+" birr for this download and have "+fmt(bal===null?0:bal)+". Top up to continue.":"";
+  $("crNeed").textContent=(sess&&need)?"Need "+fmt(need)+" birr. You have "+fmt(bal===null?0:bal)+". Please top up.":"";
   say(note||"",note?"bad":"");m.classList.add("on");if(sess){refresh();loadOrders();checkAdmin()}else if(TGD)tgLogin();else tgPrep()}
 function close(){if(!sess)return;$("crModal").classList.remove("on")}
 function tgLogin(){if(!TGD||tgBusy)return Promise.resolve(false);tgBusy=true;say("Signing in with Telegram…");var nm="";
@@ -645,6 +656,15 @@ function holdPaid(fps,mfp){
 function fpHash(s){var h1=0xdeadbeef,h2=0x41c6ce57,i,c;for(i=0;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)+s.length.toString(36)}
 function refund(id){if(!id||id==="free")return;authed("/rest/v1/rpc/refund_birr",{p_id:id}).then(function(r){if(r.ok&&typeof r.j==="number"){bal=r.j;paint()}else refresh()}).catch(function(){})}
 /* top up: receipt photo + transaction number, approved by the owner */
+function renderPay(){var box=$("crPayHow");if(!box)return;box.innerHTML="";var t=String(PAY.how||""),re=/([A-Za-z][A-Za-z ,]*?)\s*\((?:account\s*)?(\d[\d ]*?)\s*,\s*([^)]+)\)/gi,m,n=0;
+  while((m=re.exec(t))){var lab=m[1].replace(/^.*?\bby\s+/i,"").replace(/^\s*or\s+/i,"").replace(/\s*,\s*/g," / ").trim(),num=m[2].trim(),nm=m[3].trim();
+    var c=document.createElement("div");c.className="paycard";var i=document.createElement("div");i.className="pi";
+    var a=document.createElement("div");a.className="pm";a.textContent=lab;var b=document.createElement("div");b.className="pn";b.textContent=nm;var d=document.createElement("div");d.className="pnum";d.textContent=num;
+    i.appendChild(a);i.appendChild(b);i.appendChild(d);c.appendChild(i);
+    var cp=document.createElement("button");cp.type="button";cp.textContent="Copy";cp.onclick=(function(v,bt){return function(){var done=function(){bt.textContent="Copied";setTimeout(function(){bt.textContent="Copy"},1500)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(done,function(){});else done()}})(num.replace(/\s/g,""),cp);
+    c.appendChild(cp);box.appendChild(c);n++}
+  if(!n){var p=document.createElement("p");p.className="payplain";p.textContent=t;box.appendChild(p)}}
+
 var AMTS=[100,300,500,1000,2000,5000,10000,20000];
 function buildAmts(){var d=$("crAmts");d.innerHTML="";AMTS.forEach(function(a){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=fmt(a)+" birr";b.onclick=function(){$("crAmt").value=a;markAmt()};d.appendChild(b)})}
 function markAmt(){var v=+$("crAmt").value;[].forEach.call($("crAmts").children,function(b,i){b.classList.toggle("on",AMTS[i]===v)})}
@@ -652,10 +672,10 @@ function shrink(f){return new Promise(function(res){if(!/^image\/(jpeg|png|webp|
   var im=new Image(),u=URL.createObjectURL(f);
   im.onload=function(){var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){res(b||f)},"image/jpeg",.82)};
   im.onerror=function(){URL.revokeObjectURL(u);res(f)};im.src=u})}
-var STL={pending:"Waiting for approval",approved:"Approved",rejected:"Rejected"};
+var STL={pending:"Pending",approved:"Approved",rejected:"Rejected"};
 function loadOrders(){var ul=$("crOrders");if(!ul||!sess)return;
   authed("/rest/v1/rpc/my_orders",{}).then(function(r){ul.innerHTML="";if(!r.ok||!Array.isArray(r.j))return;
-    r.j.forEach(function(o){var li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");a.textContent="#"+o.id+" · "+fmt(o.amount_birr)+" birr";b.textContent=STL[o.status]||o.status;b.className=o.status==="approved"?"ok":o.status==="rejected"?"bad":"";li.appendChild(a);li.appendChild(b);ul.appendChild(li)})}).catch(function(){})}
+    r.j.forEach(function(o){var li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");a.textContent="#"+o.id+" · "+fmt(o.amount_birr)+" birr";b.textContent=STL[o.status]||o.status;b.className="st "+(o.status==="approved"?"ok":o.status==="rejected"?"bad":"");li.appendChild(a);li.appendChild(b);ul.appendChild(li)})}).catch(function(){})}
 /* admin: payments waiting (only works for accounts listed in the server table admins) */
 function ensureAdmin(){if(!sess)return Promise.resolve(false);if(isAdm)return Promise.resolve(true);
   if(!admP)admP=authed("/rest/v1/rpc/is_admin",{}).then(function(r){isAdm=r.ok&&r.j===true;paint();if(!isAdm)admP=null;return isAdm}).catch(function(){admP=null;return false});
@@ -690,7 +710,7 @@ function loadAdmin(){var box=$("crAdmList");box.innerHTML="";say("Loading…");
 function applyCfg(j){if(!j)return;
   var a=parseInt(j.stamp_price,10),b=parseInt(j.merge_unit,10),c=parseInt(j.free_birr,10);
   if(a>0)PRICE=a;if(b>=0)MERGEB=b;if(c>=0)FREEB=c;window.__SBMERGE=MERGEB;
-  if(j.pay_how){PAY.how=j.pay_how;var ph=$("crPayHow");if(ph)ph.textContent=PAY.how}
+  if(j.pay_how){PAY.how=j.pay_how;renderPay()}
   if(j.contact)CONTACT=j.contact;
   var e1=$("hdP1"),e2=$("hdP2"),e3=$("hdP3");if(e1)e1.textContent=PRICE+" birr";if(e2)e2.textContent=MERGEB+" birr";if(e3)e3.textContent=FREEB+" birr free";
   paint()}
@@ -773,7 +793,7 @@ function init(){
   window.addEventListener("storage",function(e){if(e.key===SK&&e.newValue&&!sess)adoptStored()});
   $("crBuy").onclick=function(){open(0)};$("crClose").onclick=close;
   $("crModal").addEventListener("click",function(e){if(e.target===this)close()});
-  $("crPayHow").textContent=PAY.how;buildAmts();$("crAmt").oninput=markAmt;$("crSend").onclick=sendProof;$("crAdm").onclick=loadAdmin;$("crUsr").onclick=loadUsers;$("crSet").onclick=loadSettings;
+  renderPay();buildAmts();$("crAmt").oninput=markAmt;$("crSend").onclick=sendProof;$("crAdm").onclick=loadAdmin;$("crUsr").onclick=loadUsers;$("crSet").onclick=loadSettings;
   $("crIn").onclick=function(){doAuth(false)};$("crUp").onclick=function(){doAuth(true)};
   function doOut(){if(sess)raw("/auth/v1/logout",{token:sess.at,body:{}}).catch(function(){});sess=null;bal=null;isAdm=false;admP=null;keep();$("crPass").value="";$("crAdmList").innerHTML="";$("crOrders").innerHTML="";paint();open(0)}
   $("crOut").onclick=doOut;$("crOut2").onclick=function(){if(confirm("Sign out of this account?"))doOut()};$("setOut").onclick=$("crOut2").onclick;[["setAdm1","crAdm"],["setAdm2","crUsr"],["setAdm3","crSet"]].forEach(function(a){$(a[0]).onclick=function(){open(0);$(a[1]).click()}});
@@ -838,7 +858,7 @@ function fire(el){el.dispatchEvent(new Event("input"))}
 function drawChips(){
   var h="";
   stamps.forEach(function(s,i){h+='<button class="chip'+(i===cur?" on":"")+'" data-i="'+i+'" aria-label="Stamp '+(i+1)+'">'+(s.thumb?'<img alt="" src="'+s.thumb+'">':"")+'<span>'+(i+1)+'</span></button>'});
-  if(stamps.length<MAXN)h+='<button class="chip add" id="add">+ New</button>';
+  if(stamps.length<MAXN)h+='<button class="chip add" id="add" aria-label="New stamp" title="New stamp">+</button>';
   $("stamps").innerHTML=h;
   var multi=stamps.length>1;
   Array.prototype.forEach.call(document.querySelectorAll(".multi"),function(b){b.classList.toggle("hide",!multi||noDl)});
@@ -2210,7 +2230,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&cur){e.prev
 /* ---- "Insert text" window ---- */
 .txopen{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:8px 0 4px;border:0;border-radius:12px;background:var(--acc);color:var(--onacc,#fff);font-size:16px;font-weight:700;cursor:pointer}
 .txopen:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.txsum{margin:2px 0 10px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;font-size:13px;line-height:1.45;color:var(--mut);overflow-wrap:anywhere}
+.txsum:empty{display:none}.txsum{margin:2px 0 10px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;font-size:13px;line-height:1.45;color:var(--mut);overflow-wrap:anywhere}
 .txsum b{color:var(--ink);font-weight:700}
 .txsum div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #txModal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,14,30,.55);align-items:flex-end;justify-content:center;padding:0}
@@ -2312,9 +2332,8 @@ var fb=$("fontBox");if(fb){fb.open=true;var sm=fb.querySelector("summary");if(sm
 /* 2) put an "Insert text" button and a short summary where the text boxes used to be */
 function block(kind){
   var w=document.createElement("div");
-  w.innerHTML='<div class="txsum txfield" role="button" tabindex="0" aria-label="Edit the stamp text"></div>';
-  var fd=w.querySelector(".txfield");fd.addEventListener("click",function(){openTx(this)});
-  fd.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openTx(this)}});
+  w.innerHTML='<button type="button" class="txopen txbtn"><span aria-hidden="true">\u270E</span> <i>Enter stamp text</i></button><div class="txsum"></div>';
+  var fd=w.querySelector(".txbtn");fd.addEventListener("click",function(){openTx(this)});
   w.setAttribute("data-k",kind);return w}
 var bR=block("round"),bT=block("rect");
 if(grp)grp.parentNode.replaceChild(bR,grp);else fR.insertBefore(bR,fR.firstChild);
@@ -2328,8 +2347,10 @@ function summary(){
   var s=bR.querySelector(".txsum"),t=bT.querySelector(".txsum");s.innerHTML="";t.innerHTML="";
   s.appendChild(row("Top",ln($("top").value)));s.appendChild(row("Bottom",ln($("bot").value)));
   t.appendChild(row("Lines",ln($("lines").value)));
-  if(!ln($("top").value).length&&!ln($("bot").value).length){s.innerHTML="";var e1=document.createElement("div");e1.className="txph";e1.textContent="Tap here to write the stamp text";s.appendChild(e1)}
-  if(!ln($("lines").value).length){t.innerHTML="";var e2=document.createElement("div");e2.className="txph";e2.textContent="Tap here to write the stamp text";t.appendChild(e2)}
+  var hR=ln($("top").value).length||ln($("bot").value).length,hT=ln($("lines").value).length;
+  if(!hR)s.innerHTML="";if(!hT)t.innerHTML="";
+  var l1=bR.querySelector(".txbtn i"),l2=bT.querySelector(".txbtn i");
+  if(l1)l1.textContent=hR?"Edit stamp text":"Enter stamp text";if(l2)l2.textContent=hT?"Edit stamp text":"Enter stamp text";
   if($("txOut")&&$("out").src&&$("txOut").src!==$("out").src)$("txOut").src=$("out").src}
 var out=$("out");
 if(window.MutationObserver)new MutationObserver(summary).observe(out,{attributes:true,attributeFilter:["src"]});
@@ -2563,7 +2584,7 @@ if(!st||!ac||!ac.classList.contains("acts"))return;
 var d=document.createElement("details");d.id="stBox";d.innerHTML="<summary></summary>";
 st.parentNode.insertBefore(d,st);d.appendChild(st);d.appendChild(ac);
 var sm=d.querySelector("summary");
-function n(){var k=st.querySelectorAll("[data-i]").length;sm.textContent="Stamps ("+k+") \u00B7 add, duplicate, delete"}
+function n(){var k=st.querySelectorAll("[data-i]").length;sm.textContent="Stamps ("+k+") \u00B7 tap + to add"}
 n();if(window.MutationObserver)new MutationObserver(n).observe(st,{childList:true});
 })();
 </script>
