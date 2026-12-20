@@ -191,7 +191,7 @@ main{max-width:1440px!important;padding:18px clamp(14px,2.4vw,34px) 44px!importa
 #crModal .adm{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;font-size:13px}#crModal .adm img{max-width:100%;max-height:260px;border-radius:8px;margin:6px 0;display:block}#crModal .adm b{font-size:15px}
 </style>
 <style id="compactCss">
-.fmtbar{margin:6px 0 8px}.fmtrow{display:flex;gap:6px;margin:4px 0}.fmtrow button{flex:1;min-height:42px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:15px;font-weight:700;cursor:pointer}.fmtrow button:active{background:var(--acc);color:var(--onacc,#fff)}
+.fmtrow button.on{background:var(--acc)!important;color:var(--onacc,#fff)!important;border-color:var(--acc)!important}.fmtbar{margin:6px 0 8px}.fmtrow{display:flex;gap:6px;margin:4px 0}.fmtrow button{flex:1;min-height:42px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:15px;font-weight:700;cursor:pointer}.fmtrow button:active{background:var(--acc);color:var(--onacc,#fff)}
 
 html,body{overflow-anchor:none}
 .prev{contain:layout}
@@ -227,7 +227,9 @@ label{margin:6px 0 2px}
 #manModal .mclose{display:block;width:100%;margin-top:12px;border:0;border-radius:10px;padding:12px;background:var(--acc);color:var(--onacc,#fff);font-size:15px;font-weight:600;cursor:pointer}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="shortcut icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:title" content="M Stamp"><meta property="og:image" content="icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="M Stamp"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style id="v411">
@@ -276,13 +278,13 @@ label{margin:6px 0 2px}
 </head><body>
 <main>
 <header class="hd2">
-<div class="hd2top"><div class="lg2" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="13" stroke-width="1.6"/><path d="M24 15l2.6 5.4 5.9.8-4.3 4.1 1 5.8L24 28.3l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#fff" stroke="none"/></svg></div><div><h1>M Stamp</h1></div></div>
+<div class="hd2top"><div class="lg2" aria-hidden="true"><svg viewBox="0 0 64 64" width="40" height="40" fill="none"><circle cx="32" cy="32" r="29" stroke="#fff" stroke-width="2.6"/><circle cx="32" cy="32" r="25" stroke="#ffd983" stroke-width="1.3" stroke-dasharray="0.1 3.1" stroke-linecap="round"/><circle cx="32" cy="32" r="19.5" stroke="#fff" stroke-width="1.6"/><path d="M23 41V24l9 10 9-10v17" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><polygon points="32.00,9.80 32.82,12.07 35.23,12.15 33.33,13.63 34.00,15.95 32.00,14.60 30.00,15.95 30.67,13.63 28.77,12.15 31.18,12.07" fill="#ffd983"/><polygon points="32.00,47.40 32.82,49.67 35.23,49.75 33.33,51.23 34.00,53.55 32.00,52.20 30.00,53.55 30.67,51.23 28.77,49.75 31.18,49.67" fill="#ffd983"/></svg></div><div><h1>M Stamp</h1></div></div>
 <div class="hd2go"><span>Start with</span><div><button type="button" id="goRound" class="gor">◎ Round seal</button><button type="button" id="goRect" class="gor2">▭ Rectangle stamp</button></div></div>
 <div class="crbar" id="crBar"><div id="crInfo"></div><div class="crbtns"><button type="button" id="crBuy">Sign in</button><button type="button" class="so" id="crOut2" style="display:none">Sign out</button></div></div>
 </header>
 <div class="seg tabs" role="tablist" aria-label="M Stamp sections"><button type="button" class="on" role="tab" aria-selected="true"><span class="tabico">✎</span><span>Design</span></button><button type="button" role="tab" aria-selected="false"><span class="tabico">▦</span><span>Sheet</span></button><button type="button" role="tab" aria-selected="false"><span class="tabico">▤</span><span>Files</span></button><button type="button" role="tab" aria-selected="false"><span class="tabico">⚙</span><span>Settings</span></button></div>
 <div class="tab" id="tab0"></div><div class="tab off" id="tab1"></div><div class="tab off" id="tab2"></div>
-<div class="tab off" id="tab3"><div class="card"><h2 class="sh">Help</h2><button type="button" class="sb" id="manBtn">? Manual</button><div id="setAcct" style="display:none"><h2 class="sh">Account</h2><button type="button" class="sb" id="setOut">Sign out</button></div><h2 class="sh">Look</h2><button type="button" class="sb" id="preset">Court seal</button><div id="setRect"><h2 class="sh">Rectangle logo</h2></div><h2 class="sh">Options</h2><div id="setOpt"></div><p class="hint">These settings apply to the stamp you have selected on the Design tab.</p></div></div>
+<div class="tab off" id="tab3"><div class="card"><h2 class="sh">Help</h2><button type="button" class="sb" id="manBtn">? Manual</button><div id="setAdm" style="display:none"><h2 class="sh">Admin</h2><button type="button" class="sb" id="setAdm1">Payments waiting</button><button type="button" class="sb" id="setAdm2">Users</button><button type="button" class="sb" id="setAdm3">Global settings</button></div><div id="setAcct" style="display:none"><h2 class="sh">Account</h2><button type="button" class="sb" id="setOut">Sign out</button></div><h2 class="sh">Look</h2><button type="button" class="sb" id="preset">Court seal</button><div id="setRect"><h2 class="sh">Rectangle logo</h2></div><h2 class="sh">Options</h2><div id="setOpt"></div><p class="hint">These settings apply to the stamp you have selected on the Design tab.</p></div></div>
 
 <div class="stamps" id="stamps" aria-label="Your stamps"></div>
 <div class="acts"><button id="dup">Duplicate this stamp</button><button id="del">Delete this stamp</button></div>
@@ -318,7 +320,7 @@ label{margin:6px 0 2px}
 
   <div id="fR">
     <details class="grp" open><summary>Text on the stamp</summary>
-    <div class="fmtbar"><span class="hint">Select part of a line, then tap:</span>
+    <div class="fmtbar"><span class="hint">Select words, then tap. With nothing selected, B and I change all the text.</span>
       <div class="fmtrow"><button type="button" data-f="b"><b>B</b></button><button type="button" data-f="i"><i>I</i></button><button type="button" data-f="big">A+</button><button type="button" data-f="small">A−</button><button type="button" data-f="clear">Clear</button></div>
       <span class="hint" class="fmtMsg"></span></div>
     <div class="twoCol"><div>
@@ -352,7 +354,7 @@ label{margin:6px 0 2px}
 
   <div id="fT" class="hide">
     <label for="lines">Lines</label>
-    <div class="fmtbar"><span class="hint">Select part of a line, then tap:</span>
+    <div class="fmtbar"><span class="hint">Select words, then tap. With nothing selected, B and I change all the text.</span>
       <div class="fmtrow"><button type="button" data-f="b"><b>B</b></button><button type="button" data-f="i"><i>I</i></button><button type="button" data-f="big">A+</button><button type="button" data-f="small">A−</button><button type="button" data-f="clear">Clear</button></div>
       <span class="hint" class="fmtMsg"></span></div>
     <textarea id="lines"></textarea>
@@ -596,7 +598,7 @@ function paint(){var i=$("crInfo");if(!i)return;
   if(!sess){i.innerHTML='';$("crBuy").textContent="Sign in";$("crBar").className="crbar nobal"}
   else if(isAdm){i.innerHTML='<b>Admin</b> <span>free downloads</span><small></small>';i.querySelector("small").textContent=nm;$("crBuy").textContent="Admin";$("crBar").className="crbar"}
   else{i.innerHTML='<b>'+(bal===null?"…":fmt(bal))+'</b> <span>birr</span><small></small>';i.querySelector("small").textContent=nm;$("crBuy").textContent="Top up";$("crBar").className="crbar"+(bal!==null&&bal<PRICE?" low":"")}
-  $("crOut2").style.display=sess?"":"none";var sa=$("setAcct");if(sa)sa.style.display=sess?"":"none";
+  $("crOut2").style.display=sess?"":"none";var sa=$("setAcct");if(sa)sa.style.display=sess?"":"none";var sd=$("setAdm");if(sd)sd.style.display=(sess&&isAdm)?"":"none";
   var fs=Math.floor(FREEB/PRICE),fr=$("crFree");
   if(fr){if(!sess&&FREEB>0){fr.style.display="block";fr.innerHTML="<b>"+fmt(FREEB)+" birr free</b>"+"Create an account and your first "+fmt(FREEB)+" birr is free ("+fs+" stamp"+(fs===1?"":"s")+"). Your balance stays with your account on any phone."}else fr.style.display="none"}
   var ct=$("crTitle");if(ct)ct.textContent=sess?"Balance":"Sign in";var cb=$("crClose");if(cb)cb.style.display=sess?"":"none";var tgb=$("crTgBox");if(tgb)tgb.style.display=TGD?"none":"block";
@@ -774,7 +776,7 @@ function init(){
   $("crPayHow").textContent=PAY.how;buildAmts();$("crAmt").oninput=markAmt;$("crSend").onclick=sendProof;$("crAdm").onclick=loadAdmin;$("crUsr").onclick=loadUsers;$("crSet").onclick=loadSettings;
   $("crIn").onclick=function(){doAuth(false)};$("crUp").onclick=function(){doAuth(true)};
   function doOut(){if(sess)raw("/auth/v1/logout",{token:sess.at,body:{}}).catch(function(){});sess=null;bal=null;isAdm=false;admP=null;keep();$("crPass").value="";$("crAdmList").innerHTML="";$("crOrders").innerHTML="";paint();open(0)}
-  $("crOut").onclick=doOut;$("crOut2").onclick=function(){if(confirm("Sign out of this account?"))doOut()};$("setOut").onclick=$("crOut2").onclick;
+  $("crOut").onclick=doOut;$("crOut2").onclick=function(){if(confirm("Sign out of this account?"))doOut()};$("setOut").onclick=$("crOut2").onclick;[["setAdm1","crAdm"],["setAdm2","crUsr"],["setAdm3","crSet"]].forEach(function(a){$(a[0]).onclick=function(){open(0);$(a[1]).click()}});
   function manOn(){$("manModal").classList.add("on")}function manOff(){$("manModal").classList.remove("on")}
   $("manBtn").onclick=manOn;$("manClose").onclick=manOff;$("manModal").addEventListener("click",function(e){if(e.target===this)manOff()});
   $("crLink").onclick=getCode;$("crRef").onclick=function(){say("Checking…");refresh().then(function(){say("Balance updated.","ok")})};
@@ -1977,7 +1979,8 @@ cfDb(function(db){var q=db.transaction("f").objectStore("f").getAll();q.onsucces
   function isLine(e){return e&&e.matches&&e.matches("#topRows input,#botRows input,#top,#bot,#lines")}
   document.addEventListener("focusin",function(e){if(isLine(e.target))last=e.target});
   function msg(t){[].forEach.call(document.querySelectorAll(".fmtMsg"),function(m){m.textContent=t||""})}
-  function apply(f){var el=last;if(!el||!document.body.contains(el)||el.offsetParent===null){msg("Tap inside a text line first.");return}
+  function apply(f){if(f==="b"||f==="i"){var e0=last,has=e0&&document.body.contains(e0)&&e0.offsetParent!==null&&e0.selectionStart!==e0.selectionEnd;if(!has){if(window.__fstToggle){msg("");window.__fstToggle(f)}return}}
+    var el=last;if(!el||!document.body.contains(el)||el.offsetParent===null){msg("Tap inside a text line first.");return}
     var v=el.value,a=el.selectionStart,b=el.selectionEnd,out,na,nb;
     if(f==="clear"){if(a===b){out=plain(v);na=nb=0}else{var cl=plain(v.slice(a,b));out=v.slice(0,a)+cl+v.slice(b);na=a;nb=a+cl.length}}
     else{if(a===b){msg("Select some letters in the line first.");return}
@@ -2299,18 +2302,11 @@ var fb=$("fontBox");if(fb){fb.open=true;var sm=fb.querySelector("summary");if(sm
   var h1=$("txH1");body.insertBefore(fb,h1||body.firstChild);fb.classList.add("txfontTop");
   /* Bold / italic: two toggle buttons (tap = on, tap again = off); the old list stays hidden and keeps the value */
   var fst=$("fst");
-  if(fst){var fl=fb.querySelector('label[for="fst"]');
-    var tg=document.createElement("div");tg.className="fmtTg";
-    tg.innerHTML='<button type="button" id="fstB" aria-pressed="false" aria-label="Bold"><b>B</b></button><button type="button" id="fstI" aria-pressed="false" aria-label="Italic"><i>I</i></button>';
-    fst.parentNode.insertBefore(tg,fst);fst.style.display="none";
-    var bB=$("fstB"),bI=$("fstI");
-    function syncFst(){var v=fst.value||"d";var b=v==="b"||v==="bi",i=v==="i"||v==="bi";
-      bB.classList.toggle("on",b);bB.setAttribute("aria-pressed",b?"true":"false");
-      bI.classList.toggle("on",i);bI.setAttribute("aria-pressed",i?"true":"false")}
-    function setFst(b,i){fst.value=b&&i?"bi":b?"b":i?"i":"r";
-      fst.dispatchEvent(new Event("input",{bubbles:true}));fst.dispatchEvent(new Event("change",{bubbles:true}));syncFst()}
-    bB.addEventListener("click",function(){var v=fst.value;setFst(!(v==="b"||v==="bi"),v==="i"||v==="bi")});
-    bI.addEventListener("click",function(){var v=fst.value;setFst(v==="b"||v==="bi",!(v==="i"||v==="bi"))});
+  if(fst){var fl=fb.querySelector('label[for="fst"]');if(fl)fl.classList.add("hide");fst.style.display="none";fst.classList.add("hide");
+    function wholeOn(k){var v=fst.value||"d";return k==="b"?(v==="b"||v==="bi"):(v==="i"||v==="bi")}
+    function syncFst(){[].forEach.call(document.querySelectorAll('.fmtrow button[data-f="b"],.fmtrow button[data-f="i"]'),function(bt){var on=wholeOn(bt.getAttribute("data-f"));bt.classList.toggle("on",on);bt.setAttribute("aria-pressed",on?"true":"false")})}
+    window.__fstToggle=function(k){var b=wholeOn("b"),i=wholeOn("i");if(k==="b")b=!b;else i=!i;fst.value=b&&i?"bi":b?"b":i?"i":"r";
+      fst.dispatchEvent(new Event("input",{bubbles:true}));fst.dispatchEvent(new Event("change",{bubbles:true}));syncFst()};
     fst.addEventListener("change",syncFst);syncFst();window.__syncFst=syncFst}}
 
 /* 2) put an "Insert text" button and a short summary where the text boxes used to be */
