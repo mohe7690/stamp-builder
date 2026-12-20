@@ -202,16 +202,82 @@ label{margin:6px 0 2px}
 @media(max-width:900px){.workspace{margin:8px 0 12px!important}.prev{min-height:200px!important;padding:10px!important}.prev img{max-height:40vh!important;min-height:120px}.preview-heading{margin-bottom:8px!important}.editor-content{padding:8px 12px!important}}
 @media(max-width:520px){main{padding-top:10px!important;padding-bottom:24px!important}.hd2{padding-top:14px!important;padding-bottom:12px!important}.hd2go{margin-top:10px!important}.hd2pr{margin-top:8px!important}.tabs{margin:8px 0!important}}
 </style>
+<style id="v410">
+.hint#selHelp,.hint#hint,.hint#crNeed:empty,.dlNotes,.dlFmtHint{display:none!important}
+.hd2top>div:last-of-type{flex:1;min-width:0}
+.manbtn{flex:none;align-self:flex-start;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer}
+.hd2 .crbar,.crbar{flex-wrap:wrap;color:var(--ink)}.crbar>div b{color:var(--ink)}.crbar.low>div b{color:#b3261e}#crInfo{flex:1 1 110px;min-width:0}
+.crbtns{display:flex;gap:6px;flex:none}
+.hd2 .crbar button,.crbar button{padding:9px 12px;font-size:13.5px}
+.hd2 .crbar button.so{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+#crFree{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#fff4d6;color:#4a3300;border:1px solid #f1d58a;font-size:14.5px;line-height:1.4}
+#crFree b{display:block;font-size:20px;color:#8a5a00;margin-bottom:2px}
+#crModal .mlab{display:block;font-size:12.5px;color:var(--mut);margin:8px 0 2px}
+#manModal{display:none;position:fixed;inset:0;z-index:10000;background:rgba(10,14,30,.55);align-items:flex-end;justify-content:center}
+#manModal.on{display:flex}
+#manModal .box{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px 22px;box-sizing:border-box}
+@media(min-width:560px){#manModal{align-items:center;padding:16px}#manModal .box{border-radius:18px}}
+#manModal h2{margin:0 0 10px;font-size:20px}
+#manModal details{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 12px}
+#manModal summary{padding:12px 0;font-weight:700;font-size:15px;cursor:pointer}
+#manModal details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+#manModal p,#manModal li{font-size:14px;line-height:1.5;margin:6px 0}
+#manModal ol,#manModal ul{margin:6px 0 10px;padding-left:20px}
+#manModal .mclose{display:block;width:100%;margin-top:12px;border:0;border-radius:10px;padding:12px;background:var(--acc);color:var(--onacc,#fff);font-size:15px;font-weight:600;cursor:pointer}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="M Stamp"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style id="v411">
+.txfield{display:block!important;position:relative;margin:6px 0!important;padding:12px 40px 12px 14px!important;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--bg)!important;color:var(--ink)!important;font-size:15px!important;cursor:pointer;min-height:48px;box-sizing:border-box}
+.txfield::after{content:"\270E";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--acc);font-size:18px}
+.txfield:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.txfield .txph{color:var(--mut);white-space:normal}
+.txopen i{font-style:normal}.lgbtns{display:flex;gap:8px;margin:8px 0}
+.lgbtns .txopen{flex:1;margin:0}
+.lgsize{margin:6px 0}
+.lgsize input[type=range]{width:100%;margin:4px 0 6px;accent-color:var(--acc)}
+#fL>details.grp:first-of-type{border-top:0}
+/* no white gaps between sections */
+.hd2{margin-bottom:0!important}.tabs{margin:0!important;border-radius:0!important}
+#prevTog,#pvHide{margin:0!important;border-radius:0!important}
+.prev{margin:0!important;border-radius:0!important;box-shadow:none!important}
+.stamps{margin:0!important;padding:6px 8px!important;background:var(--card);border:1px solid var(--line);border-width:0 1px}
+.acts{margin:0!important;gap:0!important}
+.acts button{border-radius:0!important;border-width:1px 1px 0 0!important}
+.workspace{margin:0!important;gap:0!important}
+.editor-panel,.preview-pane{border-radius:0!important;box-shadow:none!important;border-width:1px 1px 0!important}
+.editor-content{padding:0!important}
+.editor-content>.seg,.editor-content>.seg:not(.tabs){margin:0!important;border-radius:0!important}
+.card,details.card,.dlBox{margin:0!important;border-radius:0!important;border-width:1px 1px 0!important;box-shadow:none!important}
+.editor-content>.card{padding:10px 14px!important;border-width:0!important}
+.dlBox{border-bottom-width:1px!important;padding:12px 14px!important}
+.tab>.card:last-child,.tab>details.card:last-child{border-bottom-width:1px!important}
+.grp{margin-top:0!important}
+.ft{margin-top:10px!important}
+</style>
+<style id="v413">
+@media(max-width:520px){.hd2pr{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-right:-4px}.hd2pr::-webkit-scrollbar{display:none}.hd2pr span{white-space:nowrap;flex:none}}
+@media(max-width:380px){.hd2 h1{font-size:22px!important;white-space:nowrap}.hd2top{gap:10px!important}.hd2 .lg2{width:46px!important;height:46px!important;border-radius:14px!important}.manbtn{padding:7px 10px!important;font-size:12px!important}.hd2go button{font-size:14px!important;padding:0 6px!important;white-space:nowrap}}
+@media(max-width:340px){.hd2go button{font-size:13px!important}.hd2{padding-left:12px!important;padding-right:12px!important}}
+@media(max-height:500px) and (orientation:landscape){.prev,.tabs,#prevTog,#pvHide{position:static!important}body .prev img{max-height:62vh!important}}
+</style>
+<style id="v412">
+@media(max-width:900px){.prev{min-height:0!important;padding:4px!important}.prev img{max-height:26vh!important;min-height:0!important}}
+#stBox{margin:0;border:1px solid var(--line);border-width:1px 1px 0;background:var(--card)}
+#stBox>summary{cursor:pointer;font-weight:700;font-size:14px;padding:11px 14px;color:var(--ink)}
+#stBox .stamps{border-width:0!important}
+.tgor{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:var(--mut);font-size:13px}.tgor::before,.tgor::after{content:"";flex:1;height:1px;background:var(--line)}
+#crTg.tgbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:10px;background:#229ED9;color:#fff;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+#crTg.tgbtn.off{opacity:.55}
+</style>
 </head><body>
 <main>
 <header class="hd2">
-<div class="hd2top"><div class="lg2" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="13" stroke-width="1.6"/><path d="M24 15l2.6 5.4 5.9.8-4.3 4.1 1 5.8L24 28.3l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#fff" stroke="none"/></svg></div><div><h1>M Stamp</h1><p>Make a professional stamp in minutes. Print it or send it to your stamp maker.</p></div></div>
+<div class="hd2top"><div class="lg2" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="13" stroke-width="1.6"/><path d="M24 15l2.6 5.4 5.9.8-4.3 4.1 1 5.8L24 28.3l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#fff" stroke="none"/></svg></div><div><h1>M Stamp</h1></div><button type="button" class="manbtn" id="manBtn">? Manual</button></div>
 <div class="hd2go"><span>Start with</span><div><button type="button" id="goRound" class="gor">◎ Round seal</button><button type="button" id="goRect" class="gor2">▭ Rectangle stamp</button></div></div>
-<div class="crbar" id="crBar"><div id="crInfo"></div><button type="button" id="crBuy">Sign in</button></div>
+<div class="crbar" id="crBar"><div id="crInfo"></div><div class="crbtns"><button type="button" id="crBuy">Sign in</button><button type="button" class="so" id="crOut2" style="display:none">Sign out</button></div></div>
 <div class="hd2pr"><span>Stamp design <b id="hdP1">75 birr</b></span><span>A4 merge <b id="hdP2">10 birr</b> per stamp from the 2nd</span><span>New account <b id="hdP3">150 birr free</b></span></div>
 </header>
 <div class="seg tabs" role="tablist" aria-label="M Stamp sections"><button type="button" class="on" role="tab" aria-selected="true"><span class="tabico">✎</span><span>Design</span></button><button type="button" role="tab" aria-selected="false"><span class="tabico">▦</span><span>Sheet</span></button><button type="button" role="tab" aria-selected="false"><span class="tabico">▤</span><span>Files</span></button><button type="button" role="tab" aria-selected="false"><span class="tabico">⚙</span><span>Settings</span></button></div>
@@ -239,7 +305,7 @@ label{margin:6px 0 2px}
 </details>
 <div class="workspace" id="workspace">
 <section class="editor-panel" id="editorPanel">
-<div class="editor-head"><div><strong>Stamp editor</strong><small>Adjust text, shape and logo</small></div><button type="button" class="panel-toggle" id="panelToggle" aria-expanded="true">Collapse editor</button></div>
+<div class="editor-head"><div><strong>Stamp editor</strong></div><button type="button" class="panel-toggle" id="panelToggle" aria-expanded="true">Collapse editor</button></div>
 <div class="editor-content" id="editorContent">
 <div class="seg"><button id="bR" class="on">Round seal</button><button id="bT">Rectangle stamp</button></div>
 
@@ -364,7 +430,7 @@ label{margin:6px 0 2px}
 </div>
 </section>
 <section class="preview-pane" id="previewPane">
-<div class="preview-heading"><div><strong>Live stamp preview</strong><small>Tick "Move logo by dragging" to reposition it here</small></div><span class="live-indicator">LIVE</span></div>
+<div class="preview-heading"><div><strong>Live stamp preview</strong></div><span class="live-indicator">LIVE</span></div>
 <div class="prev"><img id="out" alt="Stamp preview" draggable="false"></div>
 <label class="chk"><input id="dragOn" type="checkbox"> Move logo by dragging in the preview (off = safe scrolling)</label>
 <label class="chk"><input id="inkLook" type="checkbox"> Realistic ink look in the preview (downloads stay clean)</label>
@@ -404,22 +470,24 @@ label{margin:6px 0 2px}
 </main>
 <div id="crModal" role="dialog" aria-modal="true" aria-labelledby="crTitle"><div class="box">
 <h2 id="crTitle">Balance</h2>
+<div id="crFree" style="display:none"></div>
 <p class="hint" id="crNeed"></p>
 <div id="crAuth">
 <label class="hint" id="crMailL" for="crMail">Email</label><input id="crMail" type="email" placeholder="you@example.com" autocomplete="email" autocapitalize="off" inputmode="email">
 <label class="hint" id="crPassL" for="crPass">Password</label><input id="crPass" type="password" placeholder="Your password" autocomplete="current-password">
 <div class="row2"><button type="button" class="p" id="crIn">Sign in</button><button type="button" class="s" id="crUp">Create account</button></div>
+<div id="crTgBox"><div class="tgor"><span>or</span></div><a id="crTg" class="tgbtn off" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M9.8 15.6l-.4 4.1c.6 0 .9-.3 1.2-.6l2.9-2.7 6 4.4c1.1.6 1.9.3 2.2-1L23.9 4c.4-1.6-.6-2.2-1.6-1.8L1.2 10.3c-1.5.6-1.5 1.5-.3 1.9l5.4 1.7L19 6c.6-.4 1.1-.2.7.2z"/></svg> Continue with Telegram</a></div>
 </div>
 <div id="crAcct">
-<p class="hint">Signed in as <b id="crEmail"></b></p>
+<p class="mlab">Signed in as <b id="crEmail"></b></p>
 <p style="margin:0 0 10px;font-size:16px">Balance: <b id="crBal2"></b> birr</p>
 <div id="crTopBox"><b>Top up</b>
 <p class="hint">Pick an amount or type your own, from 100 to 20,000 birr.</p>
 <div id="crAmts" class="amts"></div>
-<label class="hint" for="crAmt">Other amount (birr)</label><input id="crAmt" type="number" inputmode="numeric" min="100" max="20000" step="1" placeholder="Type the amount in birr">
+<label class="mlab" for="crAmt">Other amount (birr)</label><input id="crAmt" type="number" inputmode="numeric" min="100" max="20000" step="1" placeholder="Type the amount in birr">
 <p class="hint" id="crPayHow"></p>
-<label class="hint" for="crTxn">Transaction number <i>or</i> receipt: one is enough</label><input id="crTxn" type="text" autocapitalize="characters" autocomplete="off" placeholder="Transaction number (optional if you attach the receipt)">
-<label class="hint" for="crFile">Receipt photo or PDF (optional if you typed the number)</label><input id="crFile" type="file" accept="image/*,application/pdf">
+<label class="mlab" for="crTxn">Transaction number <i>or</i> receipt: one is enough</label><input id="crTxn" type="text" autocapitalize="characters" autocomplete="off" placeholder="Transaction number (optional if you attach the receipt)">
+<label class="mlab" for="crFile">Receipt photo or PDF (optional if you typed the number)</label><input id="crFile" type="file" accept="image/*,application/pdf">
 <div class="row2"><button type="button" class="p" id="crSend">Send payment proof</button></div></div>
 <ul class="ord" id="crOrders"></ul>
 <div class="row2"><button type="button" class="s" id="crRef" style="flex:1">Refresh balance</button><button type="button" class="s" id="crOut">Sign out</button></div>
@@ -427,7 +495,69 @@ label{margin:6px 0 2px}
 <div id="crLinkBox" style="margin-top:10px"><button type="button" class="s" id="crLink" style="width:100%">Link Telegram</button><p class="hint" id="crCode"></p></div>
 </div>
 <p class="hint" id="crMsg"></p>
-<div class="row2"><button type="button" class="s" id="crClose" style="flex:1">Close</button></div>
+<div class="row2"><button type="button" class="s" id="crMan" style="flex:1">Manual</button><button type="button" class="s" id="crClose" style="flex:1">Close</button></div>
+</div></div>
+<div id="manModal" role="dialog" aria-modal="true" aria-labelledby="manTitle"><div class="box">
+<h2 id="manTitle">M Stamp manual</h2>
+<details open><summary>1. Quick start</summary>
+<ol><li>Create an account (you get <b class="mF"></b> birr free) or sign in.</li>
+<li>Tap <b>Round seal</b> or <b>Rectangle stamp</b>.</li>
+<li>Type your text. The Live stamp preview changes as you type.</li>
+<li>Choose or upload a logo if you want one.</li>
+<li>Tap <b>Download</b> and pick PNG, SVG, PDF (A4) or Word.</li></ol></details>
+<details><summary>2. Account, balance and prices</summary>
+<ul><li>New accounts get <b class="mF"></b> birr free. That is <b class="mFS"></b> stamp design(s).</li>
+<li>1 stamp design = <b class="mP"></b> birr. Pay once, then download that same design as many times as you like.</li>
+<li>A4 merge = <b class="mM"></b> birr for each stamp from the 2nd one (2 stamps = <span class="mM1"></span> birr, 3 stamps = <span class="mM2"></span> birr). It is paid once for the same stamps and layout, in any A4 format.</li>
+<li>Your balance does not expire and stays with your account on any phone.</li>
+<li>The balance bar at the top shows your balance and your email. Tap <b>Sign out</b> there to leave the account.</li></ul></details>
+<details><summary>3. Top up your balance</summary>
+<ol><li>Tap <b>Top up</b> in the balance bar.</li>
+<li>Pick an amount or type your own, from 100 to 20,000 birr.</li>
+<li>Send the money as shown in the Top up window (Ebirr, Telebirr or CBE).</li>
+<li>Type the transaction number or attach the receipt photo or PDF. One is enough.</li>
+<li>Tap <b>Send payment proof</b>. The owner approves it, then tap <b>Refresh balance</b>.</li></ol>
+<p>Problems? Call or message <b class="mC"></b>.</p></details>
+<details><summary>4. Designing a stamp</summary>
+<ul><li><b>Round seal:</b> set Ink and Diameter, write the top and bottom text, and choose the centre (logo, text, star or nothing). Use More: Centre and symbols for side symbols.</li>
+<li><b>Rectangle stamp:</b> choose the size, write the lines, and choose the logo position and the dotted cut border.</li>
+<li>Select part of a line and tap <b>B</b>, <b>I</b>, <b>A+</b> or <b>A−</b> to change only that part.</li>
+<li>Amharic and English both work. Use More: Font and size to change the font or upload your own.</li>
+<li><b>Duplicate this stamp</b> and <b>Delete this stamp</b> manage your list of stamps. Tap a stamp in the list to edit it.</li></ul></details>
+<details><summary>5. Logo</summary>
+<ul><li>Upload your own picture, pick a built-in logo, or open Logos by sector.</li>
+<li>Logo style: Original colors, Grayscale, Solid silhouette, or Halftone dots for photos.</li>
+<li>Move the logo with the left/right and up/down sliders, or tick <b>Move logo by dragging</b> and drag it on the preview. Set both sliders to 0 to centre it.</li>
+<li>Under More: Logo cleanup you can crop, remove the background, or detect and edit the subject.</li>
+<li>Save logos you use often to the library. They are kept in this browser.</li></ul></details>
+<details><summary>6. A4 sheet and merge</summary>
+<ol><li>Make all your stamps first (Duplicate this stamp for each new one).</li>
+<li>Open the <b>Sheet</b> tab and tick the stamps you want on the page.</li>
+<li>Choose the layout: tight pack, rows, 3 × 3 grid, or cut sheet.</li>
+<li>Tap <b>Preview A4 sheet</b> to check it, then download PDF, Word or PNG sheet.</li></ol>
+<p>Tight pack saves paper and may change the order. Use Rows to keep the order.</p></details>
+<details><summary>7. Downloading and printing</summary>
+<ul><li>Choose a Download format in the list, then tap <b>Download</b>.</li>
+<li>PNG is 600 dpi and carries its real size. Print it at 100% (actual size).</li>
+<li>SVG stays sharp at any size. Use it for laser engravers and plotters.</li>
+<li>The A4 sheet is 210 × 297 mm and adds more pages when needed.</li>
+<li>The previews carry a PREVIEW watermark. Your downloaded files do not.</li>
+<li>If a download button does nothing, press and hold the picture to save it.</li></ul></details>
+<details><summary>8. Many stamps from Excel or CSV</summary>
+<p>First set up one stamp the way you want it (ink, size, logo, sliders). Each row of your file becomes a stamp with that look and the text from the row.</p>
+<p>Columns you can use: Type (Round or Rectangle), Ink, Diameter (mm), Top 1 to Top 4, Bottom 1 to Bottom 3, Centre (Logo, Text, Star, None), Centre text, Width (mm), Height (mm), Line 1 to Line 6. Fill only the columns you need.</p>
+<p>Tap <b>Download template</b> to get a ready file, then choose it under Make many stamps from an Excel or CSV file.</p></details>
+<details><summary>9. Project file and History</summary>
+<ul><li><b>Save project file</b> keeps all your stamps, settings and logos in one file. Open it later on any phone or computer.</li>
+<li><b>History</b> lists every file you downloaded, newest first. Download it again or open its stamps in the editor.</li>
+<li>History stays in this browser. To move it, export it to a file and import it on the other device.</li></ul></details>
+<details><summary>10. Problems</summary>
+<ul><li><b>Wrong email or password:</b> check them and try again. Passwords have at least 6 characters.</li>
+<li><b>No internet:</b> your balance is checked online, so connect before you download.</li>
+<li><b>Not enough balance:</b> top up (section 3). The window tells you how many birr you need.</li>
+<li><b>Payment not in my balance:</b> wait for approval, then tap Refresh balance.</li>
+<li>Everything else runs on your device. Your logos and files are not uploaded anywhere.</li></ul></details>
+<button type="button" class="mclose" id="manClose">Close</button>
 </div></div>
 <script>
 /* ===== Balance in birr (Supabase): 1 stamp design = 75 birr, any number of downloads. Balance and paid designs live on the server. ===== */
@@ -435,11 +565,11 @@ label{margin:6px 0 2px}
 /* EDIT THESE THREE LINES for your own payment details */
 var PAY={how:"Send the money by Ebirr, Telebirr (0961606128, Mohammed Ahmed) or CBE (account 1000113717347, Mohammed Ahmed). Then type the transaction number or attach the receipt below."};
 var PRICE=75,MERGEB=10,FREEB=150,CONTACT="";
-function needTxt(){return "1 stamp design = "+PRICE+" birr, any number of downloads. A4 merge: "+MERGEB+" birr for each stamp from the 2nd one, once per sheet set. Your balance does not expire."}
+function needTxtOld(){return "1 stamp design = "+PRICE+" birr, any number of downloads. A4 merge: "+MERGEB+" birr for each stamp from the 2nd one, once per sheet set. Your balance does not expire."}
 function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
 var SB="https://vpqepmmzypgmfulrndqy.supabase.co",KEY="sb_publishable_VWY7EXr2t4481uoMuKgbZw_u5Ldt6AA",SK="stampbuilder.sb.session.v1";
 function $(i){return document.getElementById(i)}
-var sess=null,bal=null,isAdm=false,tgBusy=false,TGD="";
+var sess=null,bal=null,isAdm=false,admP=null,tgBusy=false,TGD="";
 try{var th=new URLSearchParams((location.hash||"").slice(1)).get("tgWebAppData");if(th){TGD=th;try{sessionStorage.setItem("sb.tgd",th)}catch(e){}}else{try{TGD=sessionStorage.getItem("sb.tgd")||""}catch(e){}}}catch(e){}
 try{sess=JSON.parse(localStorage.getItem(SK)||"null")}catch(e){}
 function keep(){try{if(sess)localStorage.setItem(SK,JSON.stringify(sess));else localStorage.removeItem(SK)}catch(e){}}
@@ -457,25 +587,33 @@ function setSess(j){sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j
 function fresh(){if(!sess)return Promise.reject({auth:1});
   if(sess.exp-Date.now()>60000)return Promise.resolve(sess.at);
   return raw("/auth/v1/token?grant_type=refresh_token",{body:{refresh_token:sess.rt}}).then(function(r){
-    if(!r.ok){if(r.st>=400&&r.st<500){sess=null;bal=null;keep();paint()}throw{auth:1}}setSess(r.j);return sess.at})}
+    if(!r.ok){if(r.st>=400&&r.st<500){sess=null;bal=null;isAdm=false;admP=null;keep();paint()}throw{auth:1}}setSess(r.j);return sess.at})}
 function authed(path,body){return fresh().then(function(t){return raw(path,{token:t,body:body})})}
 function refresh(){if(!sess)return Promise.resolve(null);
   return authed("/rest/v1/credits?select=birr_balance").then(function(r){if(r.ok&&r.j&&r.j[0]){bal=r.j[0].birr_balance;paint()}return bal}).catch(function(){return bal})}
 function paint(){var i=$("crInfo");if(!i)return;
-  if(!sess){i.innerHTML='<b>Your balance</b><small>Sign in to see it and download. 1 stamp = '+PRICE+' birr</small>';$("crBuy").textContent="Sign in";$("crBar").className="crbar"}
-  else{i.innerHTML='<b>'+(bal===null?"…":fmt(bal))+'</b> <span>birr</span><small></small>';i.querySelector("small").textContent=(sess.name||sess.email)+" · 1 stamp = "+PRICE+" birr";$("crBuy").textContent="Top up";$("crBar").className="crbar"+(bal!==null&&bal<PRICE?" low":"")}
+  var nm=sess?(sess.name||sess.email):"";
+  if(!sess){i.innerHTML='<b>Your balance</b>';$("crBuy").textContent="Sign in";$("crBar").className="crbar"}
+  else if(isAdm){i.innerHTML='<b>Admin</b> <span>free downloads</span><small></small>';i.querySelector("small").textContent=nm;$("crBuy").textContent="Admin";$("crBar").className="crbar"}
+  else{i.innerHTML='<b>'+(bal===null?"…":fmt(bal))+'</b> <span>birr</span><small></small>';i.querySelector("small").textContent=nm;$("crBuy").textContent="Top up";$("crBar").className="crbar"+(bal!==null&&bal<PRICE?" low":"")}
+  $("crOut2").style.display=sess?"":"none";
+  var fs=Math.floor(FREEB/PRICE),fr=$("crFree");
+  if(fr){if(!sess&&FREEB>0){fr.style.display="block";fr.innerHTML="<b>"+fmt(FREEB)+" birr free</b>"+"Create an account and your first "+fmt(FREEB)+" birr is free ("+fs+" stamp"+(fs===1?"":"s")+"). Your balance stays with your account on any phone."}else fr.style.display="none"}
+  var cb=$("crClose");if(cb)cb.style.display=sess?"":"none";var tgb=$("crTgBox");if(tgb)tgb.style.display=TGD?"none":"block";
+  var mm=document.querySelectorAll(".mP,.mM,.mM1,.mM2,.mF,.mFS,.mC"),vals={mP:PRICE,mM:MERGEB,mM1:MERGEB,mM2:MERGEB*2,mF:FREEB,mFS:fs,mC:CONTACT||"0961606128"};
+  [].forEach.call(mm,function(e){var k=e.className.split(" ")[0];if(vals[k]!=null)e.textContent=k==="mC"?vals[k]:fmt(vals[k])});
   $("crAuth").style.display=sess?"none":"block";$("crAcct").style.display=sess?"block":"none";
-  if(sess){$("crBal2").textContent=bal===null?"…":fmt(bal);$("crEmail").textContent=sess.name||sess.email;$("crLinkBox").style.display=TGD?"none":"block"}
+  if(sess){$("crBal2").textContent=isAdm?"unlimited (admin)":(bal===null?"…":fmt(bal));$("crEmail").textContent=nm;$("crLinkBox").style.display=TGD?"none":"block"}
   var ab=$("crAdmBox");if(ab)ab.style.display=(sess&&isAdm)?"block":"none";var tb=$("crTopBox");if(tb)tb.style.display=(sess&&isAdm)?"none":"block";var oo=$("crOrders");if(oo&&sess&&isAdm)oo.innerHTML=""}
 function say(t,c){var m=$("crMsg");m.className="hint"+(c?" "+c:"");m.textContent=t}
 function open(need,note){var m=$("crModal");paint();
-  $("crNeed").textContent=!sess?"Create an account and get "+FREEB+" birr free ("+Math.floor(FREEB/PRICE)+" stamp"+(Math.floor(FREEB/PRICE)===1?"":"s")+"), or sign in. Your balance stays with your account on any phone.":need?"You need "+fmt(need)+" birr for this download and have "+fmt(bal===null?0:bal)+". Top up to continue.":needTxt();
-  say(note||"",note?"bad":"");m.classList.add("on");if(sess){refresh();loadOrders();checkAdmin()}else if(TGD)tgLogin()}
-function close(){$("crModal").classList.remove("on")}
+  $("crNeed").textContent=(sess&&need)?"You need "+fmt(need)+" birr for this download and have "+fmt(bal===null?0:bal)+". Top up to continue.":"";
+  say(note||"",note?"bad":"");m.classList.add("on");if(sess){refresh();loadOrders();checkAdmin()}else if(TGD)tgLogin();else tgPrep()}
+function close(){if(!sess)return;$("crModal").classList.remove("on")}
 function tgLogin(){if(!TGD||tgBusy)return Promise.resolve(false);tgBusy=true;say("Signing in with Telegram…");var nm="";
   return fetch(SB+"/functions/v1/telegram-bot",{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify({action:"login",initData:TGD})})
   .then(function(r){return r.json().then(function(j){if(!r.ok||!j.token_hash)throw 0;nm=j.name||"Telegram account";return raw("/auth/v1/verify",{body:{type:"magiclink",token_hash:j.token_hash}})})})
-  .then(function(r){if(!r.ok||!r.j||!r.j.access_token)throw 0;sess=null;setSess(r.j);sess.name=nm;keep();bal=null;paint();say("");return refresh().then(function(){tgBusy=false;checkAdmin();return true})})
+  .then(function(r){if(!r.ok||!r.j||!r.j.access_token)throw 0;sess=null;isAdm=false;admP=null;setSess(r.j);sess.name=nm;keep();bal=null;paint();say("");return refresh().then(function(){tgBusy=false;checkAdmin();return true})})
   .catch(function(){tgBusy=false;say("Telegram sign-in failed. Close the app and open it again from the bot.","bad");return false})}
 function getCode(){var c=$("crCode");c.textContent="Getting your code…";
   authed("/rest/v1/rpc/make_link_code",{}).then(function(r){
@@ -487,13 +625,15 @@ function doAuth(up){var e=$("crMail").value.trim(),p=$("crPass").value;
   say(up?"Creating account…":"Signing in…");
   raw(up?"/auth/v1/signup":"/auth/v1/token?grant_type=password",{body:{email:e,password:p}}).then(function(r){
     if(!r.ok){say(msgOf(r.j,r.st),"bad");return}
-    if(r.j&&r.j.access_token){sess=null;setSess(r.j);$("crPass").value="";bal=null;paint();say("");refresh().then(function(){$("crNeed").textContent=needTxt()})}
+    if(r.j&&r.j.access_token){sess=null;isAdm=false;admP=null;setSess(r.j);$("crPass").value="";bal=null;paint();say("");checkAdmin();refresh().then(function(){$("crNeed").textContent="";if(up&&FREEB>0)say("Welcome! "+fmt(FREEB)+" birr free was added to your balance.","ok")})}
     else say("Account created. Open the email we sent you, confirm it, then come back and tap Sign in.","ok")
   }).catch(function(){say("No internet connection. Try again when you are online.","bad")})}
 /* hold: charge the balance on the server before a download. The server knows which designs this account already paid for.
    Resolves a ledger id, "free" if nothing is due, or null if the person must sign in or top up. */
 function hold(fps,mfp){
   if(!sess){open(0);return Promise.resolve(null)}
+  return ensureAdmin().then(function(adm){if(adm)return "free";return holdPaid(fps,mfp)})}
+function holdPaid(fps,mfp){
   return authed("/rest/v1/rpc/spend_birr",{p_stamps:fps,p_merge:mfp||null}).then(function(r){
     if(r.ok&&r.j&&typeof r.j.balance==="number"){bal=r.j.balance;paint();return r.j.ledger_id||"free"}
     var m=(r.j&&r.j.message)||"",nd=/need (\d+)/i.exec(m);
@@ -515,7 +655,10 @@ function loadOrders(){var ul=$("crOrders");if(!ul||!sess)return;
   authed("/rest/v1/rpc/my_orders",{}).then(function(r){ul.innerHTML="";if(!r.ok||!Array.isArray(r.j))return;
     r.j.forEach(function(o){var li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");a.textContent="#"+o.id+" · "+fmt(o.amount_birr)+" birr";b.textContent=STL[o.status]||o.status;b.className=o.status==="approved"?"ok":o.status==="rejected"?"bad":"";li.appendChild(a);li.appendChild(b);ul.appendChild(li)})}).catch(function(){})}
 /* admin: payments waiting (only works for accounts listed in the server table admins) */
-function checkAdmin(){isAdm=false;authed("/rest/v1/rpc/is_admin",{}).then(function(r){isAdm=r.ok&&r.j===true;paint()}).catch(function(){})}
+function ensureAdmin(){if(!sess)return Promise.resolve(false);if(isAdm)return Promise.resolve(true);
+  if(!admP)admP=authed("/rest/v1/rpc/is_admin",{}).then(function(r){isAdm=r.ok&&r.j===true;paint();if(!isAdm)admP=null;return isAdm}).catch(function(){admP=null;return false});
+  return admP}
+function checkAdmin(){admP=null;ensureAdmin()}
 function admRow(o,box){
   var d=document.createElement("div");d.className="adm";
   var h=document.createElement("div");h.innerHTML="<b></b><br><span></span>";h.querySelector("b").textContent=fmt(o.amount_birr)+" birr · #"+o.id;
@@ -594,15 +737,49 @@ function sendProof(){
     $("crTxn").value="";$("crFile").value="";$("crAmt").value="";markAmt();
     say("Payment proof sent. Your balance goes up as soon as it is approved. Tap Refresh balance.","ok");loadOrders()
   }).catch(function(e){say(e==="dup"?"This transaction number was already used.":e==="many"?"You already have 5 payments waiting. Wait for approval first.":e==="big"?"The receipt file is too big (5 MB max).":e==="up"?"Could not upload the receipt. Use a photo (JPG or PNG) or a PDF and try again.":(e&&e.auth)?"Please sign in again.":"Could not send. Check your connection and try again.","bad")}).then(function(){btn.disabled=false})}
+/* website login with Telegram: the bot confirms, this page signs in by itself */
+var TGK="stampbuilder.tgreq.v1",tgReq=null,tgTimer=0;
+function tgLoad(){try{var r=JSON.parse(localStorage.getItem(TGK)||"null");if(r&&r.n&&r.l&&Date.now()-r.t<270000)return r}catch(e){}return null}
+function tgSave(){try{if(tgReq)localStorage.setItem(TGK,JSON.stringify(tgReq));else localStorage.removeItem(TGK)}catch(e){}}
+function tgFn(body){return fetch(SB+"/functions/v1/telegram-bot",{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw j||0;return j})})}
+function tgPrep(){var a=$("crTg");if(!a||sess||TGD)return;
+  tgReq=tgLoad();
+  if(tgReq){a.href=tgReq.l;a.classList.remove("off");if(tgReq.go&&!tgTimer)tgWait();return}
+  a.classList.add("off");a.setAttribute("href","#");
+  tgFn({action:"tglogin_start"}).then(function(j){if(!j.nonce||!j.link)throw 0;tgReq={n:j.nonce,l:j.link,t:Date.now(),go:false};tgSave();a.href=j.link;a.classList.remove("off")}).catch(function(){})}
+function tgStop(){clearInterval(tgTimer);tgTimer=0}
+function adoptStored(){try{var s2=JSON.parse(localStorage.getItem(SK)||"null");if(s2&&s2.at&&!sess){sess=s2;isAdm=false;admP=null;paint();refresh();checkAdmin();close()}}catch(e){}}
+function tgWait(){say("Confirm the login in Telegram, then come back to this page. Signing in by itself…");tgStop();tgTimer=setInterval(tgCheck,2000);tgCheck()}
+function tgFail(m){tgStop();tgReq=null;tgSave();say(m,"bad");tgPrep()}
+function tgCheck(){if(sess||!tgReq){tgStop();return}
+  if(Date.now()-tgReq.t>300000){tgFail("Telegram login expired. Tap Continue with Telegram again.");return}
+  tgFn({action:"tglogin_poll",nonce:tgReq.n}).then(function(j){
+    if(sess||!tgReq)return;
+    if(j.status==="ok"&&j.token_hash){tgStop();var nm=j.name||"";tgReq=null;tgSave();say("Signing in…");
+      return raw("/auth/v1/verify",{body:{type:"magiclink",token_hash:j.token_hash}}).then(function(r){
+        if(!r.ok||!r.j||!r.j.access_token)throw 0;
+        sess=null;isAdm=false;admP=null;setSess(r.j);sess.name=nm;keep();bal=null;paint();say("");checkAdmin();return refresh().then(function(){close()})})
+      .catch(function(){adoptStored();if(!sess){say("Telegram sign-in failed. Tap Continue with Telegram again.","bad");tgPrep()}})}
+    if(j.status==="done"){tgStop();adoptStored();return}
+    if(j.status==="expired")tgFail("Telegram login expired. Tap Continue with Telegram again.");
+    else if(j.status==="cancelled")tgFail("Login was cancelled in Telegram.")
+  }).catch(function(){})}
 function init(){
+  $("crTg").addEventListener("click",function(e){if(!tgReq||this.classList.contains("off")){e.preventDefault();say("Telegram login is not ready yet. Try again in a moment, or use your email.","bad");tgPrep();return}
+    tgReq.go=true;tgReq.t=Date.now();tgSave();setTimeout(tgWait,300)});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&tgTimer)tgCheck()});
+  window.addEventListener("storage",function(e){if(e.key===SK&&e.newValue&&!sess)adoptStored()});
   $("crBuy").onclick=function(){open(0)};$("crClose").onclick=close;
   $("crModal").addEventListener("click",function(e){if(e.target===this)close()});
   $("crPayHow").textContent=PAY.how;buildAmts();$("crAmt").oninput=markAmt;$("crSend").onclick=sendProof;$("crAdm").onclick=loadAdmin;$("crUsr").onclick=loadUsers;$("crSet").onclick=loadSettings;
   $("crIn").onclick=function(){doAuth(false)};$("crUp").onclick=function(){doAuth(true)};
-  $("crOut").onclick=function(){if(sess)raw("/auth/v1/logout",{token:sess.at,body:{}}).catch(function(){});sess=null;bal=null;keep();paint();open(0)};
+  function doOut(){if(sess)raw("/auth/v1/logout",{token:sess.at,body:{}}).catch(function(){});sess=null;bal=null;isAdm=false;admP=null;keep();$("crPass").value="";$("crAdmList").innerHTML="";$("crOrders").innerHTML="";paint();open(0)}
+  $("crOut").onclick=doOut;$("crOut2").onclick=function(){if(confirm("Sign out of this account?"))doOut()};
+  function manOn(){$("manModal").classList.add("on")}function manOff(){$("manModal").classList.remove("on")}
+  $("manBtn").onclick=manOn;$("crMan").onclick=manOn;$("manClose").onclick=manOff;$("manModal").addEventListener("click",function(e){if(e.target===this)manOff()});
   $("crLink").onclick=getCode;$("crRef").onclick=function(){say("Checking…");refresh().then(function(){say("Balance updated.","ok")})};
   window.addEventListener("focus",function(){if(sess)refresh()});
-  paint();if(sess)refresh();else if(TGD)tgLogin();
+  paint();if(sess){refresh();checkAdmin()}else open(0);
   loadCfg();
   if(/[?&]go=(dashboard|settings)/.test(location.search)){open(0);if(/[?&]go=settings/.test(location.search)){var t0=0,iv=setInterval(function(){if(isAdm){clearInterval(iv);loadSettings()}else if(++t0>20)clearInterval(iv)},500)}}
 }
@@ -2119,8 +2296,9 @@ var fb=$("fontBox");if(fb){fb.open=true;var sm=fb.querySelector("summary");if(sm
 /* 2) put an "Insert text" button and a short summary where the text boxes used to be */
 function block(kind){
   var w=document.createElement("div");
-  w.innerHTML='<button type="button" class="txopen"><span aria-hidden="true">\u270E</span> Insert text\u2026</button><div class="txsum" aria-live="polite"></div>';
-  w.querySelector("button").addEventListener("click",function(){openTx(this)});
+  w.innerHTML='<div class="txsum txfield" role="button" tabindex="0" aria-label="Edit the stamp text"></div>';
+  var fd=w.querySelector(".txfield");fd.addEventListener("click",function(){openTx(this)});
+  fd.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openTx(this)}});
   w.setAttribute("data-k",kind);return w}
 var bR=block("round"),bT=block("rect");
 if(grp)grp.parentNode.replaceChild(bR,grp);else fR.insertBefore(bR,fR.firstChild);
@@ -2134,7 +2312,8 @@ function summary(){
   var s=bR.querySelector(".txsum"),t=bT.querySelector(".txsum");s.innerHTML="";t.innerHTML="";
   s.appendChild(row("Top",ln($("top").value)));s.appendChild(row("Bottom",ln($("bot").value)));
   t.appendChild(row("Lines",ln($("lines").value)));
-  s.classList.toggle("hide",!ln($("top").value).length&&!ln($("bot").value).length);t.classList.toggle("hide",!ln($("lines").value).length);
+  if(!ln($("top").value).length&&!ln($("bot").value).length){s.innerHTML="";var e1=document.createElement("div");e1.className="txph";e1.textContent="Tap here to write the stamp text";s.appendChild(e1)}
+  if(!ln($("lines").value).length){t.innerHTML="";var e2=document.createElement("div");e2.className="txph";e2.textContent="Tap here to write the stamp text";t.appendChild(e2)}
   if($("txOut")&&$("out").src&&$("txOut").src!==$("out").src)$("txOut").src=$("out").src}
 var out=$("out");
 if(window.MutationObserver)new MutationObserver(summary).observe(out,{attributes:true,attributeFilter:["src"]});
@@ -2188,62 +2367,63 @@ document.addEventListener("keydown",function(e){
 (function(){
 "use strict";
 var $=function(i){return document.getElementById(i)};
-var modal=$("lgModal"),body=$("lgBody"),fL=$("fL"),out=$("out");
-if(!modal||!fL||!out)return;
-var pick=document.createElement("div"),edit=document.createElement("div");body.appendChild(pick);body.appendChild(edit);
-/* Choose logo + saved logos -> "pick" part; size/position + cleanup -> "edit" part */
-var keep=null;
+var modal=$("lgModal"),body=$("lgBody"),fL=$("fL"),out=$("out"),file=$("file");
+if(!modal||!fL||!out||!file)return;
+var edit=document.createElement("div");body.appendChild(edit);
+/* Built-in + sector logos stay in the Design tab (no window). Size/position + cleanup go to the Edit window. */
+var choose=null,saved=null;
 [].slice.call(fL.children).forEach(function(d){
   if(d.tagName!=="DETAILS")return;
   var t=((d.querySelector("summary")||{}).textContent||"").trim();
-  if(/^Choose logo/i.test(t)){keep=d;pick.appendChild(d);return}
-  if(/saved logos/i.test(t)){pick.appendChild(d);return}
+  if(/^Choose logo/i.test(t)){choose=d;return}
+  if(/saved logos/i.test(t)){saved=d;return}
   if(/size and position|cleanup/i.test(t))d.open=true;
   edit.appendChild(d)});
-/* size stays in the Design tab once a logo is loaded; the edit window gets a matching slider */
-var lz=$("lz"),szBox=lz.parentNode.parentNode,sw=document.createElement("div");sw.appendChild(szBox);
-var rg=document.createElement("div");
-rg.innerHTML='<label for="lzR">Logo size (%)</label><input id="lzR" type="range" min="'+lz.min+'" max="'+lz.max+'" step="1">';
-var lzR=rg.querySelector("input");lzR.value=lz.value;
-lzR.addEventListener("input",function(){lz.value=lzR.value;lz.dispatchEvent(new Event("input",{bubbles:true}))});
-lz.addEventListener("input",function(){lzR.value=lz.value});lz.addEventListener("change",function(){lzR.value=lz.value});
-edit.insertBefore(rg,edit.firstChild);
-/* buttons in the Design tab: nothing else is shown there by default */
-var bw=document.createElement("div");
-bw.innerHTML='<button type="button" class="txopen" id="lgPickBtn"><span aria-hidden="true">\u25A3</span> <i>Add logo\u2026</i></button><button type="button" class="txopen" id="lgOpen"><span aria-hidden="true">\u270E</span> Edit logo\u2026</button>';
-fL.appendChild(bw);fL.appendChild(sw);
-var upl={},opener=null,lastLg="",mode="pick";
+if(choose){var sm=choose.querySelector("summary");if(sm)sm.textContent="Built-in and sector logos";choose.open=false;
+  var fl=choose.querySelector('label[for="file"]');if(fl)fl.classList.add("hide")}
+file.style.cssText="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none";file.setAttribute("tabindex","-1");file.setAttribute("aria-hidden","true");
+/* logo size: slider + number, in the Design tab once a logo is loaded; the Edit window has a matching slider */
+var lz=$("lz"),szBox=lz.parentNode.parentNode,sw=document.createElement("div");sw.className="lgsize";sw.appendChild(szBox);
+function slider(id){var r=document.createElement("div");r.innerHTML='<label for="'+id+'">Logo size (%)</label><input id="'+id+'" type="range" min="'+lz.min+'" max="'+lz.max+'" step="1">';
+  var el=r.querySelector("input");el.value=lz.value;
+  el.addEventListener("input",function(){lz.value=el.value;lz.dispatchEvent(new Event("input",{bubbles:true}))});return r}
+var rgE=slider("lzR"),rgI=slider("lzI"),lzR=rgE.querySelector("input"),lzI=rgI.querySelector("input");
+rgI.querySelector("label").classList.add("hide");
+function mirror(){lzR.value=lz.value;lzI.value=lz.value}
+lz.addEventListener("input",mirror);lz.addEventListener("change",mirror);
+edit.insertBefore(rgE,edit.firstChild);sw.appendChild(rgI);
+/* buttons */
+var bw=document.createElement("div");bw.className="lgbtns";
+bw.innerHTML='<button type="button" class="txopen" id="lgUp"><span aria-hidden="true">\u25A3</span> <i>Upload logo</i></button><button type="button" class="txopen" id="lgOpen"><span aria-hidden="true">\u270E</span> Edit logo\u2026</button>';
+fL.insertBefore(bw,fL.firstChild);
+if(saved)fL.insertBefore(sw,saved);else fL.appendChild(sw);
+var upl={},opener=null;
 function loaded(){var t=($("lgst")||{}).textContent||"";return t.indexOf("Loaded: ")===0?t:""}
 function isUpl(t){var on=false;Object.keys(upl).forEach(function(n){if(t.indexOf("Loaded: "+n)===0)on=true});return on}
 function refresh(){var t=loaded();
   sw.classList.toggle("hide",!t);
   $("lgOpen").classList.toggle("hide",!(t&&isUpl(t)));
-  bw.querySelector("#lgPickBtn i").textContent=t?"Change logo\u2026":"Add logo\u2026"}
+  var ls=$("lgst");if(ls)ls.classList.toggle("hide",/^No logo/i.test(ls.textContent||""));var lb=$("lgUp").querySelector("i"),w=t?"Change logo":"Upload logo";if(lb.textContent!==w)lb.textContent=w;mirror()}
 function sync(){if(out.src&&$("lgOut").src!==out.src)$("lgOut").src=out.src}
-function setMode(m){mode=m;pick.classList.toggle("hide",m!=="pick");edit.classList.toggle("hide",m!=="edit");
-  $("lgTitle").textContent=m==="pick"?"Choose logo":"Edit logo"}
-function openLg(btn,m){
+function openLg(btn){
   var o=$("txModal");if(o&&o.classList.contains("on"))return;
-  if(btn)opener=btn;setMode(m);sync();lastLg=loaded();
+  if(btn)opener=btn;sync();mirror();
   modal.classList.add("on");modal.setAttribute("aria-hidden","false");
   document.documentElement.style.overflow="hidden";body.scrollTop=0}
 function closeLg(){
   modal.classList.remove("on");modal.setAttribute("aria-hidden","true");
   document.documentElement.style.overflow="";
   var o=opener;opener=null;if(o&&document.body.contains(o)){try{o.focus({preventScroll:true})}catch(e){}}}
-function onLg(){var t=loaded();refresh();
-  if(modal.classList.contains("on")&&mode==="pick"&&t&&t!==lastLg&&!isUpl(t))closeLg();   /* built-in or saved logo chosen: done, only the size is left */
-  lastLg=t}
-if($("lgst")&&window.MutationObserver)new MutationObserver(onLg).observe($("lgst"),{childList:true,characterData:true,subtree:true});
+if($("lgst")&&window.MutationObserver)new MutationObserver(refresh).observe($("lgst"),{childList:true,characterData:true,subtree:true});
 if(window.MutationObserver)new MutationObserver(sync).observe(out,{attributes:true,attributeFilter:["src"]});
-setInterval(refresh,700);refresh();setMode("pick");
-$("lgPickBtn").addEventListener("click",function(){openLg(this,"pick")});
-$("lgOpen").addEventListener("click",function(){openLg(this,"edit")});
+setInterval(refresh,700);refresh();
+$("lgUp").addEventListener("click",function(){file.click()});
+$("lgOpen").addEventListener("click",function(){openLg(this)});
 $("lgX").addEventListener("click",closeLg);$("lgDone").addEventListener("click",closeLg);
 modal.addEventListener("mousedown",function(e){if(e.target===modal)closeLg()});
-/* a logo the person uploads opens the full editor by itself; built-in and saved logos do not */
-$("file").addEventListener("change",function(e){var f=e.target.files&&e.target.files[0];if(!f)return;upl[f.name]=1;
-  if(modal.classList.contains("on")){setMode("edit");lastLg=""}else openLg(null,"edit")});
+/* a logo the person uploads opens the editor by itself; built-in and saved logos do not (they only get the size control) */
+file.addEventListener("change",function(e){var f=e.target.files&&e.target.files[0];if(!f)return;upl[f.name]=1;
+  if(!modal.classList.contains("on"))openLg(null)});
 document.addEventListener("keydown",function(e){
   if(!modal.classList.contains("on"))return;
   var pk=$("pkSheet");if(pk&&pk.classList.contains("on"))return;
@@ -2359,6 +2539,16 @@ box.open=true;
 function show(){var b=sel.value==="b";bg.classList.toggle("hide",!b);sg.classList.toggle("hide",b)}
 sel.addEventListener("change",function(e){if(sel.value==="b"){e.stopImmediatePropagation()}show()},true);
 sel.value="b";show();
+})();
+</script>
+<script id="stJs">
+(function(){var st=document.getElementById("stamps"),ac=st&&st.nextElementSibling;
+if(!st||!ac||!ac.classList.contains("acts"))return;
+var d=document.createElement("details");d.id="stBox";d.innerHTML="<summary></summary>";
+st.parentNode.insertBefore(d,st);d.appendChild(st);d.appendChild(ac);
+var sm=d.querySelector("summary");
+function n(){var k=st.querySelectorAll("[data-i]").length;sm.textContent="Stamps ("+k+") \u00B7 add, duplicate, delete"}
+n();if(window.MutationObserver)new MutationObserver(n).observe(st,{childList:true});
 })();
 </script>
 </body></html>
