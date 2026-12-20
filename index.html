@@ -476,7 +476,7 @@ label{margin:6px 0 2px}
   <p class="hint">History is kept in this browser only. To move it to another phone or computer, export it to a file there and import the file here.</p>
 </details>
 <p class="hint" id="hint">The PNG carries its real size, so print at 100% (actual size). The A4 sheet is 210 × 297 mm and adds more pages when needed. If a download button does nothing, press and hold the picture to save it.</p>
-<p class="ft">Everything runs on your device. Your logos and files are not uploaded anywhere.</p>
+<p class="ft">Everything runs on your device. Your logos and files are not uploaded anywhere. <span style="opacity:.6">v421</span></p>
 </main>
 <div id="crModal" role="dialog" aria-modal="true" aria-labelledby="crTitle"><div class="box">
 <h2 id="crTitle">Sign in</h2>
@@ -1228,7 +1228,8 @@ FIELDS.forEach(function(id){
 
 /* ---------- downloads ---------- */
 function save(blob,name){return dl?dl.save({filename:name,data:blob}):Promise.reject({})}
-function fail(e){if(e&&e.code==="declined")return;$("hint").textContent="Saving did not work in this view. Try the Send to Telegram or Share option, or open the app in Chrome."}
+function toast(m){var t=document.createElement("div");t.setAttribute("role","alert");t.style.cssText="position:fixed;left:12px;right:12px;bottom:18px;z-index:99998;background:#b3261e;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.35)";t.textContent=m;document.body.appendChild(t);setTimeout(function(){try{t.remove()}catch(x){}},7000)}
+function fail(e){if(e&&e.code==="declined")return;toast("Saving did not work in this view"+(e&&e.message?" ("+String(e.message).slice(0,80)+")":"")+". Use Share or Send to Telegram, or open the app in Chrome.")}
 function busy(b,on,txt){b.disabled=on;if(txt)b.setAttribute("data-t",b.textContent),b.textContent=txt;else if(b.getAttribute("data-t")){b.textContent=b.getAttribute("data-t");b.removeAttribute("data-t")}}
 
 /* ---------- history: what was downloaded, kept in this browser ---------- */
@@ -1970,7 +1971,8 @@ $("tplBtn").onclick=function(){
 if(window.claude&&claude.use){claude.use("downloads").then(function(d){dl=d;if(!d)noDl=true;hideDl()}).catch(function(){noDl=true;hideDl()})}
 else{dl={save:function(o){return saveFile(o)}};hideDl()}
 /* ---- saving files: normal browsers use a download link; Android WebViews and Telegram's in-app browser ignore it, so they get a save window ---- */
-var UA=navigator.userAgent||"",IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/i.test(UA)&&navigator.maxTouchPoints>1),IOSW=IOS&&!/Safari\//.test(UA)&&!/CriOS|FxiOS|EdgiOS/.test(UA),WV=/; wv\)|Telegram|FBAN|FBAV|Instagram|Line\//i.test(UA)||!!TGD||!!window.TelegramWebviewProxy||IOSW||(/Android/i.test(UA)&&/Version\/[\d.]+/.test(UA)&&!/Chrome\/[\d.]+ Mobile.*Safari/.test(UA));
+var UA=navigator.userAgent||"",IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/i.test(UA)&&navigator.maxTouchPoints>1),IOSW=IOS&&!/Safari\//.test(UA)&&!/CriOS|FxiOS|EdgiOS/.test(UA),WV=/; wv\)|Telegram|FBAN|FBAV|Instagram|Line\//i.test(UA)||!!TGD||!!window.TelegramWebviewProxy||IOSW||(/Android/i.test(UA)&&/Version\/[\d.]+/.test(UA)&&!/Chrome\/[\d.]+ Mobile.*Safari/.test(UA)),BR=(navigator.userAgentData&&navigator.userAgentData.brands||[]).map(function(b){return b.brand}).join("|"),AND=/Android/i.test(UA),CH=/Chrome\//.test(UA)&&!/SamsungBrowser|Firefox|OPR\/|Edg|DuckDuckGo|UCBrowser|MiuiBrowser|HeyTap|Vivaldi|YaBrowser/i.test(UA),SA=false;try{SA=!!(window.matchMedia&&(matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||matchMedia("(display-mode: minimal-ui)").matches)||navigator.standalone)}catch(e){}
+WV=WV||/Android WebView/i.test(BR)||(AND&&CH&&typeof window.chrome==="undefined")||SA;
 function linkSave(o){return new Promise(function(res){var a=document.createElement("a"),u=URL.createObjectURL(o.data);a.href=u;a.download=o.filename;a.rel="noopener";a.style.display="none";document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},60000);res()})}
 function shareFile(o){var f;try{f=new File([o.data],o.filename,{type:o.data.type||"application/octet-stream"})}catch(e){return null}
   if(!navigator.share||!navigator.canShare||!navigator.canShare({files:[f]}))return null;
@@ -2166,7 +2168,7 @@ document.addEventListener("keydown",function(e){
 })();
 </script>
 
-<script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})</script>
+<script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",function(){var had=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})})</script>
 <style id="pickCss">
 select.pk-h{display:none!important}
 .pkb{width:100%;min-height:40px;padding:9px 34px 9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E") right 12px center/12px no-repeat;color:var(--ink);font:inherit;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;-webkit-tap-highlight-color:transparent}
