@@ -1,6 +1,6 @@
 {
- "name": "Stamp Builder",
- "short_name": "Stamps",
+ "name": "M Stamp",
+ "short_name": "M Stamp",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
