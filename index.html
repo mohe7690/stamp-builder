@@ -304,13 +304,13 @@ label{margin:6px 0 2px}
   <p class="hint">A project file keeps all your stamps, their settings and their logos in one file. Save it, then open it later or on another phone or computer.</p>
   <div class="row"><button type="button" class="sb dlb" id="projSave">Save project file</button></div>
   <div class="row"><button type="button" class="sb" id="projOpen">Open project</button><button type="button" class="sb" id="projAdd">Add its stamps to my list</button></div>
-  <input id="projFile" type="file" accept=".json,application/json" class="hide">
+  <input id="projFile" type="file" accept=".json,application/json,text/plain,application/octet-stream" class="hide">
   <p class="hint" id="projSt"></p>
 </details>
 <details class="card" id="imp"><summary>Many stamps from Excel / CSV</summary>
   <p class="hint">First set up one stamp the way you want it (ink, size, logo, sliders). Each row of your file then becomes a stamp with that look and the text from the row. Columns you can use: Type (Round or Rectangle), Ink, Diameter (mm), Top 1 to Top 4, Bottom 1 to Bottom 3, Centre (Logo, Text, Star, None), Centre text, Width (mm), Height (mm), Line 1 to Line 6. Only fill the columns you need.</p>
   <div class="row"><div><label for="impFile">Excel (.xlsx) or CSV file</label>
-  <input id="impFile" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt"></div>
+  <input id="impFile" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,text/tab-separated-values,text/plain,application/octet-stream"></div>
   <div><label for="impMode">When importing</label>
   <select id="impMode"><option value="replace">Replace my current stamps</option><option value="add">Add to my current stamps</option></select></div></div>
   <div class="row"><button type="button" class="sb dlb" id="tplBtn">Download template</button><button type="button" class="sb" id="logoAll">Use this stamp's logo on all</button></div>
@@ -431,7 +431,7 @@ label{margin:6px 0 2px}
     <label for="fst">Bold / italic</label>
     <select id="fst"><option value="d">Default</option><option value="r">Regular</option><option value="b">Bold</option><option value="i">Italic</option><option value="bi">Bold italic</option></select>
     <label for="fontFile">Upload font</label>
-    <input id="fontFile" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" multiple>
+    <input id="fontFile" type="file" accept=".ttf,.otf,.woff,.woff2,font/*,application/font-sfnt,application/x-font-ttf,application/x-font-opentype,application/font-woff,application/octet-stream" multiple>
     <select id="lfont" hidden><option value="def">Default</option></select>
     <div id="fontList" class="hint"></div>
   </details>
@@ -472,7 +472,7 @@ label{margin:6px 0 2px}
   <div class="hl" id="histList"></div>
   <p class="hint" id="histNote"></p>
   <div class="row"><button type="button" class="sb" id="histClear">Clear history</button></div>
-  <div class="row"><button type="button" class="sb dlb" id="histExp">Export history to a file</button><button type="button" class="sb" id="histImp">Import history from a file</button></div><input id="histFile" type="file" accept=".json,application/json" class="hide">
+  <div class="row"><button type="button" class="sb dlb" id="histExp">Export history to a file</button><button type="button" class="sb" id="histImp">Import history from a file</button></div><input id="histFile" type="file" accept=".json,application/json,text/plain,application/octet-stream" class="hide">
   <p class="hint">History is kept in this browser only. To move it to another phone or computer, export it to a file there and import the file here.</p>
 </details>
 <p class="hint" id="hint">The PNG carries its real size, so print at 100% (actual size). The A4 sheet is 210 × 297 mm and adds more pages when needed. If a download button does nothing, press and hold the picture to save it.</p>
@@ -1228,7 +1228,7 @@ FIELDS.forEach(function(id){
 
 /* ---------- downloads ---------- */
 function save(blob,name){return dl?dl.save({filename:name,data:blob}):Promise.reject({})}
-function fail(e){if(e&&e.code==="declined")return;$("hint").textContent="Saving is not available in this view. Press and hold the picture to save it."}
+function fail(e){if(e&&e.code==="declined")return;$("hint").textContent="Saving did not work in this view. Try the Send to Telegram or Share option, or open the app in Chrome."}
 function busy(b,on,txt){b.disabled=on;if(txt)b.setAttribute("data-t",b.textContent),b.textContent=txt;else if(b.getAttribute("data-t")){b.textContent=b.getAttribute("data-t");b.removeAttribute("data-t")}}
 
 /* ---------- history: what was downloaded, kept in this browser ---------- */
@@ -1968,7 +1968,39 @@ $("tplBtn").onclick=function(){
   else{var csv="\ufeff"+TPL.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");p=save(new Blob([csv],{type:"text/csv"}),"stamp-template.csv")}
   p.catch(fail)};
 if(window.claude&&claude.use){claude.use("downloads").then(function(d){dl=d;if(!d)noDl=true;hideDl()}).catch(function(){noDl=true;hideDl()})}
-else{dl={save:function(o){return new Promise(function(res){var a=document.createElement("a"),u=URL.createObjectURL(o.data);a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);res()})}};hideDl()}
+else{dl={save:function(o){return saveFile(o)}};hideDl()}
+/* ---- saving files: normal browsers use a download link; Android WebViews and Telegram's in-app browser ignore it, so they get a save window ---- */
+var UA=navigator.userAgent||"",IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/i.test(UA)&&navigator.maxTouchPoints>1),IOSW=IOS&&!/Safari\//.test(UA)&&!/CriOS|FxiOS|EdgiOS/.test(UA),WV=/; wv\)|Telegram|FBAN|FBAV|Instagram|Line\//i.test(UA)||!!TGD||!!window.TelegramWebviewProxy||IOSW||(/Android/i.test(UA)&&/Version\/[\d.]+/.test(UA)&&!/Chrome\/[\d.]+ Mobile.*Safari/.test(UA));
+function linkSave(o){return new Promise(function(res){var a=document.createElement("a"),u=URL.createObjectURL(o.data);a.href=u;a.download=o.filename;a.rel="noopener";a.style.display="none";document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},60000);res()})}
+function shareFile(o){var f;try{f=new File([o.data],o.filename,{type:o.data.type||"application/octet-stream"})}catch(e){return null}
+  if(!navigator.share||!navigator.canShare||!navigator.canShare({files:[f]}))return null;
+  return navigator.share({files:[f],title:o.filename}).then(function(){return "ok"},function(e){return e&&e.name==="AbortError"?"abort":"fail"})}
+var saveQ=Promise.resolve();
+function saveFile(o){
+  if(!WV)return linkSave(o);
+  var r=saveQ.then(function(){return saveDialog(o)});saveQ=r.catch(function(){});return r}
+function saveDialog(o){return new Promise(function(res){
+  var u=URL.createObjectURL(o.data),ov=document.createElement("div");
+  ov.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px";
+  var box=document.createElement("div");
+  box.style.cssText="background:var(--card,#fff);color:var(--ink,#111);border-radius:16px;padding:16px;width:100%;max-width:420px;box-shadow:0 8px 30px rgba(0,0,0,.35);font:inherit";
+  var h=document.createElement("div");h.style.cssText="font-weight:700;margin-bottom:4px;word-break:break-all";h.textContent=o.filename;
+  var m=document.createElement("div");m.style.cssText="font-size:13px;opacity:.75;margin-bottom:12px";m.textContent="Your phone's in-app browser cannot download directly. Pick a way to save this file:";
+  var st=document.createElement("div");st.style.cssText="font-size:13px;margin:8px 0 0;min-height:16px";
+  box.appendChild(h);box.appendChild(m);
+  function done(){try{ov.remove()}catch(e){}setTimeout(function(){URL.revokeObjectURL(u)},60000);res()}
+  function btn(t,fn,alt){var b=document.createElement("button");b.type="button";b.textContent=t;b.className="btn"+(alt?" alt":"");b.style.cssText="display:block;width:100%;margin:6px 0;padding:12px;box-sizing:border-box;text-align:center;text-decoration:none";b.onclick=fn;box.appendChild(b);return b}
+  if(navigator.share&&navigator.canShare){btn("Save / Share file",function(){var p=shareFile(o);if(!p){st.textContent="Sharing is not available here.";return}
+    p.then(function(r){if(r==="ok")done();else if(r==="fail")st.textContent="Sharing did not work. Try another option."})})}
+  if(sess&&(TGD||true)){var tb=btn("Send file to my Telegram chat",function(){tb.disabled=true;st.textContent="Sending to Telegram…";
+    sendToTg(o).then(function(){st.textContent="Sent. Open the M Stamp bot chat and tap the file to save it.";tb.textContent="Sent to Telegram";setTimeout(done,2500)})
+    .catch(function(e){tb.disabled=false;st.textContent=e==="nochat"?"Your account is not linked to Telegram yet. Link it first (Balance window, Link Telegram).":"Could not send. Check your connection and try again."})},true)}
+  var a=document.createElement("a");a.href=u;a.download=o.filename;a.target="_blank";a.rel="noopener";a.textContent="Try direct download";a.className="btn alt";
+  a.style.cssText="display:block;width:100%;margin:6px 0;padding:12px;box-sizing:border-box;text-align:center;text-decoration:none";box.appendChild(a);
+  if(/^(image|application\/pdf)/.test(o.data.type||"")){var v=btn("Open file (then press and hold to save)",function(){var w=window.open(u,"_blank");if(!w)location.href=u},true)}
+  btn("Close",done,true);box.appendChild(st);ov.appendChild(box);document.body.appendChild(ov)})}
+function sendToTg(o){return fresh().then(function(t){var fd=new FormData();fd.append("action","sendfile");fd.append("file",o.data,o.filename);
+  return fetch(SB+"/functions/v1/telegram-bot",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+t},body:fd})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(r.ok&&j.ok)return;throw j&&j.error==="nochat"?"nochat":"fail"})})}
 function hideDl(){renderHist();if(!noDl)return;Array.prototype.forEach.call(document.querySelectorAll(".dlb"),function(b){b.classList.add("hide")});drawChips()}
 /* split the long page into three tabs by moving the existing blocks */
 var TABS=[0,1,2,3].map(function(i){return $("tab"+i)});
