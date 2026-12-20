@@ -352,6 +352,7 @@ main{max-width:1440px!important;padding:18px clamp(14px,2.4vw,34px) 44px!importa
 <p class="hint">Signed in as <b id="crEmail"></b> · balance <b id="crBal2"></b></p>
 <ol><li><b id="crPrice"></b>. <span id="crHow"></span></li><li><span id="crContact"></span></li><li>Your credits are added to your account. Tap Refresh balance.</li></ol>
 <div class="row2"><button type="button" class="p" id="crRef">Refresh balance</button><button type="button" class="s" id="crOut">Sign out</button></div>
+<div id="crLinkBox" style="margin-top:10px"><button type="button" class="s" id="crLink" style="width:100%">Link Telegram</button><p class="hint" id="crCode"></p></div>
 </div>
 <p class="hint" id="crMsg"></p>
 <div class="row2"><button type="button" class="s" id="crClose" style="flex:1">Close</button></div>
@@ -360,10 +361,11 @@ main{max-width:1440px!important;padding:18px clamp(14px,2.4vw,34px) 44px!importa
 /* ===== Credits (Supabase): 1 credit = 1 stamp downloaded. Balance lives on the server. ===== */
 (function(){
 /* EDIT THESE THREE LINES for your own payment details */
-var PAY={price:"1 credit = 75 birr (1, 5, 10 or 25 credits at a time, see our Telegram bot @stamp_maker_bot)",how:"Pay by Ebirr, Telebirr (0961606128, Mohammed Ahmed) or CBE (account 1000113717347, Mohammed Ahmed).",contact:"Then send the receipt and your account email to @stamp_maker_bot on Telegram, or to 0961606128."};
+var PAY={price:"1 credit = 75 birr (1, 5, 10 or 25 credits at a time, see our Telegram bot @stamp_maker_bot)",how:"Pay by Ebirr, Telebirr (0961606128, Mohammed Ahmed) or CBE (account 1000113717347, Mohammed Ahmed).",contact:"Then tap Link Telegram below, send the code to @stamp_maker_bot, and send the receipt photo there."};
 var SB="https://vpqepmmzypgmfulrndqy.supabase.co",KEY="sb_publishable_VWY7EXr2t4481uoMuKgbZw_u5Ldt6AA",SK="stampbuilder.sb.session.v1";
 function $(i){return document.getElementById(i)}
-var sess=null,bal=null;
+var sess=null,bal=null,tgBusy=false,TGD="";
+try{var th=new URLSearchParams((location.hash||"").slice(1)).get("tgWebAppData");if(th){TGD=th;try{sessionStorage.setItem("sb.tgd",th)}catch(e){}}else{try{TGD=sessionStorage.getItem("sb.tgd")||""}catch(e){}}}catch(e){}
 try{sess=JSON.parse(localStorage.getItem(SK)||"null")}catch(e){}
 function keep(){try{if(sess)localStorage.setItem(SK,JSON.stringify(sess));else localStorage.removeItem(SK)}catch(e){}}
 function msgOf(j,st){var m=(j&&(j.error_description||j.msg||j.message))||"";
@@ -376,7 +378,7 @@ function msgOf(j,st){var m=(j&&(j.error_description||j.msg||j.message))||"";
 function raw(path,opt){opt=opt||{};var h={apikey:KEY,"Content-Type":"application/json"};if(opt.token)h.Authorization="Bearer "+opt.token;
   return fetch(SB+path,{method:opt.body!==undefined?"POST":"GET",headers:h,body:opt.body!==undefined?JSON.stringify(opt.body):undefined}).then(function(r){
     return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}return{ok:r.ok,st:r.status,j:j}})})}
-function setSess(j){sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,email:(j.user&&j.user.email)||(sess&&sess.email)||""};keep()}
+function setSess(j){sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,email:(j.user&&j.user.email)||(sess&&sess.email)||"",name:(sess&&sess.name)||""};keep()}
 function fresh(){if(!sess)return Promise.reject({auth:1});
   if(sess.exp-Date.now()>60000)return Promise.resolve(sess.at);
   return raw("/auth/v1/token?grant_type=refresh_token",{body:{refresh_token:sess.rt}}).then(function(r){
@@ -386,21 +388,30 @@ function refresh(){if(!sess)return Promise.resolve(null);
   return authed("/rest/v1/credits?select=balance").then(function(r){if(r.ok&&r.j&&r.j[0]){bal=r.j[0].balance;paint()}return bal}).catch(function(){return bal})}
 function paint(){var i=$("crInfo");if(!i)return;
   if(!sess){i.innerHTML='<b>Sign in</b><small>Sign in to use credits. 1 credit = 1 stamp</small>';$("crBuy").textContent="Sign in";$("crBar").className="crbar low"}
-  else{i.innerHTML='<b>'+(bal===null?"…":bal)+'</b> <span>credits</span><small></small>';i.querySelector("small").textContent=sess.email+" · 1 credit = 1 stamp";$("crBuy").textContent="Buy credits";$("crBar").className="crbar"+(bal===0?" low":"")}
+  else{i.innerHTML='<b>'+(bal===null?"…":bal)+'</b> <span>credits</span><small></small>';i.querySelector("small").textContent=(sess.name||sess.email)+" · 1 credit = 1 stamp";$("crBuy").textContent="Buy credits";$("crBar").className="crbar"+(bal===0?" low":"")}
   $("crAuth").style.display=sess?"none":"block";$("crAcct").style.display=sess?"block":"none";
-  if(sess){$("crBal2").textContent=bal===null?"…":bal;$("crEmail").textContent=sess.email}}
+  if(sess){$("crBal2").textContent=bal===null?"…":bal;$("crEmail").textContent=sess.name||sess.email;$("crLinkBox").style.display=TGD?"none":"block";$("crContact").textContent=TGD?"Then send the receipt photo to @stamp_maker_bot, the chat you opened this app from.":PAY.contact}}
 function say(t,c){var m=$("crMsg");m.className="hint"+(c?" "+c:"");m.textContent=t}
 function open(need,note){var m=$("crModal");paint();
   $("crNeed").textContent=!sess?"Create an account and get 2 free credits, or sign in. Your credits stay with your account on any phone.":need?"You need "+need+" credit"+(need>1?"s":"")+" for this download and have "+(bal===null?0:bal)+". Buy credits to continue.":"1 credit = 1 stamp downloaded. Credits do not expire.";
-  say(note||"",note?"bad":"");m.classList.add("on");if(sess)refresh()}
+  say(note||"",note?"bad":"");m.classList.add("on");if(sess)refresh();else if(TGD)tgLogin()}
 function close(){$("crModal").classList.remove("on")}
+function tgLogin(){if(!TGD||tgBusy)return Promise.resolve(false);tgBusy=true;say("Signing in with Telegram…");var nm="";
+  return fetch(SB+"/functions/v1/telegram-bot",{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify({action:"login",initData:TGD})})
+  .then(function(r){return r.json().then(function(j){if(!r.ok||!j.token_hash)throw 0;nm=j.name||"Telegram account";return raw("/auth/v1/verify",{body:{type:"magiclink",token_hash:j.token_hash}})})})
+  .then(function(r){if(!r.ok||!r.j||!r.j.access_token)throw 0;sess=null;setSess(r.j);sess.name=nm;keep();bal=null;paint();say("");return refresh().then(function(){tgBusy=false;return true})})
+  .catch(function(){tgBusy=false;say("Telegram sign-in failed. Close the app and open it again from the bot.","bad");return false})}
+function getCode(){var c=$("crCode");c.textContent="Getting your code…";
+  authed("/rest/v1/rpc/make_link_code",{}).then(function(r){
+    if(r.ok&&typeof r.j==="string"){c.textContent="Your code: "+r.j+". Open @stamp_maker_bot on Telegram and send: /link "+r.j+" (valid 10 minutes). Then pay and send the receipt there."}
+    else c.textContent="Could not get a code. Sign in again and retry."}).catch(function(){c.textContent="Could not get a code. Check your connection."})}
 function doAuth(up){var e=$("crMail").value.trim(),p=$("crPass").value;
   if(!/^\S+@\S+\.\S+$/.test(e)){say("Enter a valid email.","bad");return}
   if(p.length<6){say("Password must be at least 6 characters.","bad");return}
   say(up?"Creating account…":"Signing in…");
   raw(up?"/auth/v1/signup":"/auth/v1/token?grant_type=password",{body:{email:e,password:p}}).then(function(r){
     if(!r.ok){say(msgOf(r.j,r.st),"bad");return}
-    if(r.j&&r.j.access_token){setSess(r.j);$("crPass").value="";bal=null;paint();say("");refresh().then(function(){$("crNeed").textContent="1 credit = 1 stamp downloaded. Credits do not expire."})}
+    if(r.j&&r.j.access_token){sess=null;setSess(r.j);$("crPass").value="";bal=null;paint();say("");refresh().then(function(){$("crNeed").textContent="1 credit = 1 stamp downloaded. Credits do not expire."})}
     else say("Account created. Open the email we sent you, confirm it, then come back and tap Sign in.","ok")
   }).catch(function(){say("No internet connection. Try again when you are online.","bad")})}
 /* hold: take credits before a download. Resolves a ledger id, or null if the person must sign in or buy. */
@@ -419,9 +430,9 @@ function init(){
   $("crPrice").textContent=PAY.price;$("crHow").textContent=PAY.how;$("crContact").textContent=PAY.contact;
   $("crIn").onclick=function(){doAuth(false)};$("crUp").onclick=function(){doAuth(true)};
   $("crOut").onclick=function(){if(sess)raw("/auth/v1/logout",{token:sess.at,body:{}}).catch(function(){});sess=null;bal=null;keep();paint();open(0)};
-  $("crRef").onclick=function(){say("Checking…");refresh().then(function(){say("Balance updated.","ok")})};
+  $("crLink").onclick=getCode;$("crRef").onclick=function(){say("Checking…");refresh().then(function(){say("Balance updated.","ok")})};
   window.addEventListener("focus",function(){if(sess)refresh()});
-  paint();if(sess)refresh();
+  paint();if(sess)refresh();else if(TGD)tgLogin();
 }
 window.SBPAY={hold:hold,refund:refund,open:open};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
