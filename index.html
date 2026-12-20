@@ -358,7 +358,7 @@ main{max-width:1440px!important;padding:18px clamp(14px,2.4vw,34px) 44px!importa
 <div class="row2"><button type="button" class="s" id="crClose" style="flex:1">Close</button></div>
 </div></div>
 <script>
-/* ===== Credits (Supabase): 1 credit = 1 stamp downloaded. Balance lives on the server. ===== */
+/* ===== Credits (Supabase): 1 credit = 1 stamp design. Download it in any format. Balance lives on the server. ===== */
 (function(){
 /* EDIT THESE THREE LINES for your own payment details */
 var PAY={price:"1 credit = 75 birr (1, 5, 10 or 25 credits at a time, see our Telegram bot @stamp_maker_bot)",how:"Pay by Ebirr, Telebirr (0961606128, Mohammed Ahmed) or CBE (account 1000113717347, Mohammed Ahmed).",contact:"Then tap Link Telegram below, send the code to @stamp_maker_bot, and send the receipt photo there."};
@@ -378,7 +378,7 @@ function msgOf(j,st){var m=(j&&(j.error_description||j.msg||j.message))||"";
 function raw(path,opt){opt=opt||{};var h={apikey:KEY,"Content-Type":"application/json"};if(opt.token)h.Authorization="Bearer "+opt.token;
   return fetch(SB+path,{method:opt.body!==undefined?"POST":"GET",headers:h,body:opt.body!==undefined?JSON.stringify(opt.body):undefined}).then(function(r){
     return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}return{ok:r.ok,st:r.status,j:j}})})}
-function setSess(j){sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,email:(j.user&&j.user.email)||(sess&&sess.email)||"",name:(sess&&sess.name)||""};keep()}
+function setSess(j){sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,email:(j.user&&j.user.email)||(sess&&sess.email)||"",id:(j.user&&j.user.id)||(sess&&sess.id)||"",name:(sess&&sess.name)||""};keep()}
 function fresh(){if(!sess)return Promise.reject({auth:1});
   if(sess.exp-Date.now()>60000)return Promise.resolve(sess.at);
   return raw("/auth/v1/token?grant_type=refresh_token",{body:{refresh_token:sess.rt}}).then(function(r){
@@ -393,7 +393,7 @@ function paint(){var i=$("crInfo");if(!i)return;
   if(sess){$("crBal2").textContent=bal===null?"…":bal;$("crEmail").textContent=sess.name||sess.email;$("crLinkBox").style.display=TGD?"none":"block";$("crContact").textContent=TGD?"Then send the receipt photo to @stamp_maker_bot, the chat you opened this app from.":PAY.contact}}
 function say(t,c){var m=$("crMsg");m.className="hint"+(c?" "+c:"");m.textContent=t}
 function open(need,note){var m=$("crModal");paint();
-  $("crNeed").textContent=!sess?"Create an account and get 2 free credits, or sign in. Your credits stay with your account on any phone.":need?"You need "+need+" credit"+(need>1?"s":"")+" for this download and have "+(bal===null?0:bal)+". Buy credits to continue.":"1 credit = 1 stamp downloaded. Credits do not expire.";
+  $("crNeed").textContent=!sess?"Create an account and get 2 free credits, or sign in. Your credits stay with your account on any phone.":need?"You need "+need+" credit"+(need>1?"s":"")+" for this download and have "+(bal===null?0:bal)+". Buy credits to continue.":"1 credit = 1 stamp design, any number of downloads. Credits do not expire.";
   say(note||"",note?"bad":"");m.classList.add("on");if(sess)refresh();else if(TGD)tgLogin()}
 function close(){$("crModal").classList.remove("on")}
 function tgLogin(){if(!TGD||tgBusy)return Promise.resolve(false);tgBusy=true;say("Signing in with Telegram…");var nm="";
@@ -411,7 +411,7 @@ function doAuth(up){var e=$("crMail").value.trim(),p=$("crPass").value;
   say(up?"Creating account…":"Signing in…");
   raw(up?"/auth/v1/signup":"/auth/v1/token?grant_type=password",{body:{email:e,password:p}}).then(function(r){
     if(!r.ok){say(msgOf(r.j,r.st),"bad");return}
-    if(r.j&&r.j.access_token){sess=null;setSess(r.j);$("crPass").value="";bal=null;paint();say("");refresh().then(function(){$("crNeed").textContent="1 credit = 1 stamp downloaded. Credits do not expire."})}
+    if(r.j&&r.j.access_token){sess=null;setSess(r.j);$("crPass").value="";bal=null;paint();say("");refresh().then(function(){$("crNeed").textContent="1 credit = 1 stamp design, any number of downloads. Credits do not expire."})}
     else say("Account created. Open the email we sent you, confirm it, then come back and tap Sign in.","ok")
   }).catch(function(){say("No internet connection. Try again when you are online.","bad")})}
 /* hold: take credits before a download. Resolves a ledger id, or null if the person must sign in or buy. */
@@ -423,6 +423,12 @@ function hold(n){
     if(/insufficient/i.test(m)){return refresh().then(function(){open(n);return null})}
     open(0,"Could not use credits: "+msgOf(r.j,r.st));return null
   }).catch(function(e){if(e&&e.auth){open(0,"Please sign in again.")}else open(0,"No internet connection. Credits are checked online, so connect and try again.");return null})}
+/* a design is charged once: remember which designs this account already paid for */
+function fpHash(s){var h1=0xdeadbeef,h2=0x41c6ce57,i,c;for(i=0;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)+s.length.toString(36)}
+function pk(){return"stampbuilder.paid.v1."+((sess&&sess.id)||"x")}
+function paidList(){try{var a=JSON.parse(localStorage.getItem(pk())||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function unpaid(strs){var p=sess?paidList():[],seen={};return strs.map(fpHash).filter(function(f){if(seen[f]||p.indexOf(f)>=0)return false;seen[f]=1;return true})}
+function markPaid(fps){if(!sess||!fps.length)return;try{var p=paidList().concat(fps);if(p.length>1000)p=p.slice(p.length-1000);localStorage.setItem(pk(),JSON.stringify(p))}catch(e){}}
 function refund(id){if(!id)return;authed("/rest/v1/rpc/refund_credits",{p_id:id}).then(function(r){if(r.ok&&typeof r.j==="number"){bal=r.j;paint()}else refresh()}).catch(function(){})}
 function init(){
   $("crBuy").onclick=function(){open(0)};$("crClose").onclick=close;
@@ -434,7 +440,7 @@ function init(){
   window.addEventListener("focus",function(){if(sess)refresh()});
   paint();if(sess)refresh();else if(TGD)tgLogin();
 }
-window.SBPAY={hold:hold,refund:refund,open:open};
+window.SBPAY={hold:hold,refund:refund,open:open,unpaid:unpaid,markPaid:markPaid};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script>
@@ -1223,13 +1229,15 @@ function runKind(kind,list,lay,num,prog){
 function go(kind,btn,only){
   readForm();
   var one=kind==="png"||only,list=one?[C()]:stamps.slice(),lay=$("sheetLay").value,num=one?cur+1:1,snap=list.map(ser),th=thumbFor(list[0]);
-  var cost=list.length;SBP.hold(cost).then(function(tid){if(!tid)return;
+  var need=SBP.unpaid(snap.map(function(x){return JSON.stringify(x)})),cost=need.length;
+  (cost?SBP.hold(cost):Promise.resolve("free")).then(function(tid){if(!tid)return;
   var txt={svg:"Making SVG…",all:"Preparing…",sheet:"Building A4 sheet…",pdf:"Building PDF…",zip:"Building ZIP…",docx:"Building Word file…"}[kind];
   if(txt)busy(btn,true,txt);
   runKind(kind,list,lay,num,function(t){if(txt)btn.textContent=t}).then(function(){
     if(txt)busy(btn,false);
+    SBP.markPaid(need);
     try{record(kind,snap,lay,num,th)}catch(x){}
-  }).catch(function(e){SBP.refund(tid);if(txt)busy(btn,false);fail(e)});
+  }).catch(function(e){if(tid!=="free")SBP.refund(tid);if(txt)busy(btn,false);fail(e)});
   });
 }
 $("dl").onclick=function(){go("pdf",$("dl"))};
