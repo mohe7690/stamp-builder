@@ -476,7 +476,7 @@ label{margin:6px 0 2px}
   <p class="hint">History is kept in this browser only. To move it to another phone or computer, export it to a file there and import the file here.</p>
 </details>
 <p class="hint" id="hint">The PNG carries its real size, so print at 100% (actual size). The A4 sheet is 210 × 297 mm and adds more pages when needed. If a download button does nothing, press and hold the picture to save it.</p>
-<p class="ft">Everything runs on your device. Your logos and files are not uploaded anywhere. <span style="opacity:.6">v421</span></p>
+<p class="ft">Everything runs on your device. Your logos and files are not uploaded anywhere. <span style="opacity:.6">v422</span></p>
 </main>
 <div id="crModal" role="dialog" aria-modal="true" aria-labelledby="crTitle"><div class="box">
 <h2 id="crTitle">Sign in</h2>
@@ -808,7 +808,9 @@ function init(){
 function quote(fps,mfp){if(!sess)return Promise.resolve(null);
   return ensureAdmin().then(function(adm){if(adm)return {cost:0,balance:null,adm:true};
     return authed("/rest/v1/rpc/quote_birr",{p_stamps:fps,p_merge:mfp||null}).then(function(r){return r.ok&&r.j&&typeof r.j.cost==="number"?r.j:null})}).catch(function(){return null})}
-window.SBPAY={hold:hold,refund:refund,open:open,fp:fpHash,quote:quote};
+function sendFile(blob,name){return fresh().then(function(t){var fd=new FormData();fd.append("action","sendfile");fd.append("file",blob,name);
+  return fetch(SB+"/functions/v1/telegram-bot",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+t},body:fd})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(r.ok&&j&&j.ok)return;throw (j&&j.error==="nochat")?"nochat":"fail"})},function(){throw "fail"})}
+window.SBPAY={hold:hold,refund:refund,open:open,fp:fpHash,quote:quote,sendFile:sendFile,signed:function(){return !!sess},inTg:function(){return !!TGD}};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script>
@@ -1229,7 +1231,7 @@ FIELDS.forEach(function(id){
 /* ---------- downloads ---------- */
 function save(blob,name){return dl?dl.save({filename:name,data:blob}):Promise.reject({})}
 function toast(m){var t=document.createElement("div");t.setAttribute("role","alert");t.style.cssText="position:fixed;left:12px;right:12px;bottom:18px;z-index:99998;background:#b3261e;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.35)";t.textContent=m;document.body.appendChild(t);setTimeout(function(){try{t.remove()}catch(x){}},7000)}
-function fail(e){if(e&&e.code==="declined")return;toast("Saving did not work in this view"+(e&&e.message?" ("+String(e.message).slice(0,80)+")":"")+". Use Share or Send to Telegram, or open the app in Chrome.")}
+function fail(e){if(e&&e.code==="declined")return;toast("[v422] Saving did not work in this view"+(e&&e.message?" ("+String(e.message).slice(0,80)+")":"")+". Use Share or Send to Telegram, or open the app in Chrome.")}
 function busy(b,on,txt){b.disabled=on;if(txt)b.setAttribute("data-t",b.textContent),b.textContent=txt;else if(b.getAttribute("data-t")){b.textContent=b.getAttribute("data-t");b.removeAttribute("data-t")}}
 
 /* ---------- history: what was downloaded, kept in this browser ---------- */
@@ -1971,7 +1973,7 @@ $("tplBtn").onclick=function(){
 if(window.claude&&claude.use){claude.use("downloads").then(function(d){dl=d;if(!d)noDl=true;hideDl()}).catch(function(){noDl=true;hideDl()})}
 else{dl={save:function(o){return saveFile(o)}};hideDl()}
 /* ---- saving files: normal browsers use a download link; Android WebViews and Telegram's in-app browser ignore it, so they get a save window ---- */
-var UA=navigator.userAgent||"",IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/i.test(UA)&&navigator.maxTouchPoints>1),IOSW=IOS&&!/Safari\//.test(UA)&&!/CriOS|FxiOS|EdgiOS/.test(UA),WV=/; wv\)|Telegram|FBAN|FBAV|Instagram|Line\//i.test(UA)||!!TGD||!!window.TelegramWebviewProxy||IOSW||(/Android/i.test(UA)&&/Version\/[\d.]+/.test(UA)&&!/Chrome\/[\d.]+ Mobile.*Safari/.test(UA)),BR=(navigator.userAgentData&&navigator.userAgentData.brands||[]).map(function(b){return b.brand}).join("|"),AND=/Android/i.test(UA),CH=/Chrome\//.test(UA)&&!/SamsungBrowser|Firefox|OPR\/|Edg|DuckDuckGo|UCBrowser|MiuiBrowser|HeyTap|Vivaldi|YaBrowser/i.test(UA),SA=false;try{SA=!!(window.matchMedia&&(matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||matchMedia("(display-mode: minimal-ui)").matches)||navigator.standalone)}catch(e){}
+var UA=navigator.userAgent||"",IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/i.test(UA)&&navigator.maxTouchPoints>1),IOSW=IOS&&!/Safari\//.test(UA)&&!/CriOS|FxiOS|EdgiOS/.test(UA),WV=/; wv\)|Telegram|FBAN|FBAV|Instagram|Line\//i.test(UA)||SBP.inTg()||!!window.TelegramWebviewProxy||IOSW||(/Android/i.test(UA)&&/Version\/[\d.]+/.test(UA)&&!/Chrome\/[\d.]+ Mobile.*Safari/.test(UA)),BR=(navigator.userAgentData&&navigator.userAgentData.brands||[]).map(function(b){return b.brand}).join("|"),AND=/Android/i.test(UA),CH=/Chrome\//.test(UA)&&!/SamsungBrowser|Firefox|OPR\/|Edg|DuckDuckGo|UCBrowser|MiuiBrowser|HeyTap|Vivaldi|YaBrowser/i.test(UA),SA=false;try{SA=!!(window.matchMedia&&(matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||matchMedia("(display-mode: minimal-ui)").matches)||navigator.standalone)}catch(e){}
 WV=WV||/Android WebView/i.test(BR)||(AND&&CH&&typeof window.chrome==="undefined")||SA;
 function linkSave(o){return new Promise(function(res){var a=document.createElement("a"),u=URL.createObjectURL(o.data);a.href=u;a.download=o.filename;a.rel="noopener";a.style.display="none";document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},60000);res()})}
 function shareFile(o){var f;try{f=new File([o.data],o.filename,{type:o.data.type||"application/octet-stream"})}catch(e){return null}
@@ -1994,15 +1996,14 @@ function saveDialog(o){return new Promise(function(res){
   function btn(t,fn,alt){var b=document.createElement("button");b.type="button";b.textContent=t;b.className="btn"+(alt?" alt":"");b.style.cssText="display:block;width:100%;margin:6px 0;padding:12px;box-sizing:border-box;text-align:center;text-decoration:none";b.onclick=fn;box.appendChild(b);return b}
   if(navigator.share&&navigator.canShare){btn("Save / Share file",function(){var p=shareFile(o);if(!p){st.textContent="Sharing is not available here.";return}
     p.then(function(r){if(r==="ok")done();else if(r==="fail")st.textContent="Sharing did not work. Try another option."})})}
-  if(sess&&(TGD||true)){var tb=btn("Send file to my Telegram chat",function(){tb.disabled=true;st.textContent="Sending to Telegram…";
+  if(SBP.signed()){var tb=btn("Send file to my Telegram chat",function(){tb.disabled=true;st.textContent="Sending to Telegram…";
     sendToTg(o).then(function(){st.textContent="Sent. Open the M Stamp bot chat and tap the file to save it.";tb.textContent="Sent to Telegram";setTimeout(done,2500)})
     .catch(function(e){tb.disabled=false;st.textContent=e==="nochat"?"Your account is not linked to Telegram yet. Link it first (Balance window, Link Telegram).":"Could not send. Check your connection and try again."})},true)}
   var a=document.createElement("a");a.href=u;a.download=o.filename;a.target="_blank";a.rel="noopener";a.textContent="Try direct download";a.className="btn alt";
   a.style.cssText="display:block;width:100%;margin:6px 0;padding:12px;box-sizing:border-box;text-align:center;text-decoration:none";box.appendChild(a);
   if(/^(image|application\/pdf)/.test(o.data.type||"")){var v=btn("Open file (then press and hold to save)",function(){var w=window.open(u,"_blank");if(!w)location.href=u},true)}
   btn("Close",done,true);box.appendChild(st);ov.appendChild(box);document.body.appendChild(ov)})}
-function sendToTg(o){return fresh().then(function(t){var fd=new FormData();fd.append("action","sendfile");fd.append("file",o.data,o.filename);
-  return fetch(SB+"/functions/v1/telegram-bot",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+t},body:fd})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(r.ok&&j.ok)return;throw j&&j.error==="nochat"?"nochat":"fail"})})}
+function sendToTg(o){return SBP.sendFile(o.data,o.filename)}
 function hideDl(){renderHist();if(!noDl)return;Array.prototype.forEach.call(document.querySelectorAll(".dlb"),function(b){b.classList.add("hide")});drawChips()}
 /* split the long page into three tabs by moving the existing blocks */
 var TABS=[0,1,2,3].map(function(i){return $("tab"+i)});
