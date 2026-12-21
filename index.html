@@ -286,10 +286,12 @@ label{margin:6px 0 2px}
 #crTg.tgbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:10px;background:#229ED9;color:#fff;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
 #crTg.tgbtn.off{opacity:.55}
 </style>
+<style id="ui-lang-style">.ui-lang{display:flex;align-items:center;gap:8px;padding:5px 12px 8px;max-width:280px}.ui-lang label{color:rgba(255,255,255,.85);font-size:12px}.ui-lang select{min-height:34px;padding:4px 10px;border-radius:9px;background:#fff;color:#202b3b;font-size:13px}</style>
 </head><body>
 <main>
 <header class="hd2" id="hd2">
 <div class="hd2top"><div class="lg2" aria-hidden="true"><svg viewBox="0 0 64 64" width="40" height="40" fill="none"><circle cx="32" cy="32" r="29" stroke="#fff" stroke-width="2.6"/><circle cx="32" cy="32" r="25" stroke="#ffd983" stroke-width="1.3" stroke-dasharray="0.1 3.1" stroke-linecap="round"/><circle cx="32" cy="32" r="19.5" stroke="#fff" stroke-width="1.6"/><path d="M23 41V24l9 10 9-10v17" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><polygon points="32.00,9.80 32.82,12.07 35.23,12.15 33.33,13.63 34.00,15.95 32.00,14.60 30.00,15.95 30.67,13.63 28.77,12.15 31.18,12.07" fill="#ffd983"/><polygon points="32.00,47.40 32.82,49.67 35.23,49.75 33.33,51.23 34.00,53.55 32.00,52.20 30.00,53.55 30.67,51.23 28.77,49.75 31.18,49.67" fill="#ffd983"/></svg></div><div><h1>M Stamp</h1></div></div>
+<div class="ui-lang"><label for="uiLang">Language</label><select id="uiLang" aria-label="Interface language"><option value="en">English</option><option value="om">Afaan Oromoo</option><option value="am">አማርኛ</option></select></div>
 <div class="hd2go"><span>Start with</span><div><button type="button" id="goRound" class="gor">◎ Round seal</button><button type="button" id="goRect" class="gor2">▭ Rectangle stamp</button></div></div>
 <div class="crbar" id="crBar"><div id="crInfo"></div><div class="crbtns"><button type="button" id="crBuy">Sign in</button><button type="button" class="so" id="crOut2" style="display:none">Sign out</button></div></div>
 </header>
@@ -308,7 +310,7 @@ label{margin:6px 0 2px}
   <p class="hint" id="projSt"></p>
 </details>
 <details class="card" id="imp"><summary>Many stamps from Excel / CSV</summary>
-  <p class="hint">First set up one stamp the way you want it (ink, size, logo, sliders). Each row of your file then becomes a stamp with that look and the text from the row. Columns you can use: Type (Round or Rectangle), Ink, Diameter (mm), Top 1 to Top 4, Bottom 1 to Bottom 3, Centre (Logo, Text, Star, None), Centre text, Width (mm), Height (mm), Line 1 to Line 6. Only fill the columns you need.</p>
+  <p class="hint">First set up one stamp the way you want it (ink, size, logo, sliders). Each row of your file then becomes a stamp with that look and the text from the row. Columns you can use: Type (Round or Rectangle), Ink, Diameter (mm), Top 1 to Top 4, Bottom 1 to Bottom 3, Centre (Logo, Text, Star, None), Centre text, Width (mm), Height (mm), Line 1 to Line 6. Only fill the columns you need. For a quick batch, use a CSV with a <b>Name</b> header and one name per row; each row creates a stamp using the current design settings.</p>
   <div class="row"><div><label for="impFile">Excel (.xlsx) or CSV file</label>
   <input id="impFile" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,text/tab-separated-values,text/plain,application/octet-stream"></div>
   <div><label for="impMode">When importing</label>
@@ -328,6 +330,11 @@ label{margin:6px 0 2px}
     <div id="sizeR"><label for="dia">Diameter (mm)</label><input id="dia" type="number" value="50" min="20" max="120"></div>
     <div id="sizeT" class="hide"><label for="rsz">Rectangle size</label><select id="rsz"><option value="67x35">With logo: 67 × 35 mm</option><option value="50x20">Small: 50 × 20 mm (5 × 2 cm)</option><option value="custom">Custom</option></select><label for="rw">Width × height (mm)</label><div class="row"><input id="rw" type="number" value="67" min="20" max="150"><input id="rh" type="number" value="35" min="10" max="100"></div></div>
   </div>
+
+  <div class="row"><div><label for="opa">Ink opacity (<span id="opaTxt">100</span>%)</label><input id="opa" type="range" min="20" max="100" step="1" value="100"></div><div><label for="wear">Grunge / wear (<span id="wearTxt">0</span>%)</label><input id="wear" type="range" min="0" max="100" step="1" value="0"></div></div>
+  <div class="row border-style-row"><div><label for="bst">Border style</label><select id="bst"><option value="single">Single</option><option value="double" selected>Double</option><option value="dashed">Dashed</option><option value="ornamental">Ornamental</option></select></div></div>
+
+  <details class="grp"><summary>Starter seal presets</summary><p class="hint">Apply a ready-made layout, then replace the sample wording with your own.</p><div class="row preset-row"><button type="button" class="sb" id="presetCorp">Corporate seal</button><button type="button" class="sb" id="presetOffice">Official office</button><button type="button" class="sb" id="presetPersonal">Personal seal</button></div><div class="row preset-row"><button type="button" class="sb" id="presetIntl">International seal</button><button type="button" class="sb" id="presetTrad">Traditional-style seal</button></div></details>
 
   <div id="fR">
     <details class="grp" open><summary>Text on the stamp</summary>
@@ -373,7 +380,7 @@ label{margin:6px 0 2px}
   <div id="fL" class="hide">
     <details class="grp" open><summary>Choose logo</summary>
     <label for="file">Logo image</label>
-    <input id="file" type="file" accept="image/*">
+    <input id="file" type="file" accept="image/*"><p class="hint">Upload a custom logo or choose a built-in mark. For a round seal, choose Centre → Logo image; for a rectangle, set Logo position.</p>
     <label>Built-in logos</label>
     <div id="builtGrid" class="lgrid"></div>
     <div class="hint" id="lgst"></div>
@@ -431,7 +438,7 @@ label{margin:6px 0 2px}
     <label for="fst">Bold / italic</label>
     <select id="fst"><option value="d">Default</option><option value="r">Regular</option><option value="b">Bold</option><option value="i">Italic</option><option value="bi">Bold italic</option></select>
     <label for="fontFile">Upload font</label>
-    <input id="fontFile" type="file" accept=".ttf,.otf,.woff,.woff2,font/*,application/font-sfnt,application/x-font-ttf,application/x-font-opentype,application/font-woff,application/octet-stream" multiple>
+    <input id="fontFile" type="file" accept=".ttf,.otf,.woff,.woff2,font/*,application/font-sfnt,application/x-font-ttf,application/x-font-opentype,application/font-woff,application/octet-stream" multiple><p class="hint">Upload TTF, OTF, or WOFF fonts. Uploaded fonts are saved on this device and can be selected from Font style.</p>
     <select id="lfont" hidden><option value="def">Default</option></select>
     <div id="fontList" class="hint"></div>
   </details>
@@ -476,7 +483,7 @@ label{margin:6px 0 2px}
   <p class="hint">History is kept in this browser only. To move it to another phone or computer, export it to a file there and import the file here.</p>
 </details>
 <p class="hint" id="hint">The PNG carries its real size, so print at 100% (actual size). The A4 sheet is 210 × 297 mm and adds more pages when needed. If a download button does nothing, press and hold the picture to save it.</p>
-<p class="ft">Everything runs on your device. Your logos and files are not uploaded anywhere. <span style="opacity:.6">v422</span></p>
+<p class="ft">Everything runs on your device. Your logos and files are not uploaded anywhere. <span style="opacity:.6">v423</span></p>
 </main>
 <div id="crModal" role="dialog" aria-modal="true" aria-labelledby="crTitle"><div class="box">
 <h2 id="crTitle">Sign in</h2>
@@ -814,19 +821,19 @@ window.SBPAY={hold:hold,refund:refund,open:open,fp:fpHash,quote:quote,sendFile:s
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="xlsx.full.min.js"></script>
 <script>
 (function(){
 "use strict";
 var SBP=window.SBPAY;try{delete window.SBPAY}catch(x){window.SBPAY=undefined}
 var $=function(i){return document.getElementById(i)};
-var dl=null,noDl=false,timer=0,DPI=600,PX=DPI/25.4;
+var dl=null,noDl=false,timer=0,DPI=600,PX=DPI/25.4,PRINT_TRANSPARENT=false;
 var LAT='"CF_TimesNewRoman",Tinos,"Times New Roman",serif',GEZ='"Abyssinica SIL","Noto Sans Ethiopic",Nyala,sans-serif';
 var isGeez=function(s){return /[\u1200-\u139F\u2D80-\u2DDF]/.test(s)};
 var lines=function(str){return String(str).split("\n").map(function(s){return s.trim()}).filter(Boolean)};
 
 /* ---------- stamp list ---------- */
-var FIELDS=["ink","dia","rw","rh","top","tsz","bot","bsz","ssz","lbl","cen","ct","cang","cln","ring","sst","lines","lp","dot","ls","lz","lx","ly","lfont","th","inv","sym","afont","fst"];
+var FIELDS=["ink","opa","wear","dia","rw","rh","top","tsz","bot","bsz","ssz","lbl","cen","ct","cang","cln","ring","sst","lines","lp","dot","bst","ls","lz","lx","ly","lfont","th","inv","sym","afont","fst"];
 function readEl(id){var e=$(id);if(e.type==="checkbox")return e.checked;if(e.type==="number"){var n=parseFloat(e.value);if(!isFinite(n))return e.defaultValue;return String(Math.min(+e.max,Math.max(+e.min,Math.round(n))))}return e.value}
 function setEl(id,v){var e=$(id);if(v===undefined)return;if(e.type==="checkbox")e.checked=v;else e.value=v}
 var DEF={};FIELDS.forEach(function(id){DEF[id]=readEl(id)});
@@ -835,7 +842,7 @@ function newStamp(from){var v={};FIELDS.forEach(function(id){v[id]=from?from.v[i
 var stamps=[newStamp()],cur=0,MAXN=100;
 function C(){return stamps[cur]}
 function readForm(){var v=C().v;FIELDS.forEach(function(id){v[id]=readEl(id)})}
-function writeForm(){var v=C().v;FIELDS.forEach(function(id){setEl(id,v[id])});buildRows("top");buildRows("bot")}
+function writeForm(){var v=C().v;FIELDS.forEach(function(id){setEl(id,v[id])});buildRows("top");buildRows("bot");$("opaTxt").textContent=$("opa").value;$("wearTxt").textContent=$("wear").value}
 /* one input per arc line; the hidden textarea keeps the lines joined by newlines */
 var LMAX={top:4,bot:3};
 function buildRows(id){
@@ -1055,11 +1062,48 @@ function hexStar(x,cx,cy,R){x.beginPath();for(var i=0;i<12;i++){var rr=i%2?R*.55
 function star5(x,cx,cy,R){x.beginPath();for(var i=0;i<10;i++){var rr=i%2?R*.382:R,a=(-90+36*i)*Math.PI/180;x[i?"lineTo":"moveTo"](cx+rr*Math.cos(a),cy+rr*Math.sin(a))}x.closePath();x.fill()}
 function ring(x,r,w){x.lineWidth=w;x.beginPath();x.arc(800,800,r,0,7);x.stroke()}
 
+function roundBorder(x,style){
+  x.save();x.strokeStyle=x.fillStyle;
+  if(style==="single"){ring(x,778,18)}
+  else if(style==="dashed"){x.setLineDash([30,18]);ring(x,778,14);x.setLineDash([])}
+  else if(style==="ornamental"){
+    ring(x,782,12);ring(x,742,5);
+    for(var i=0;i<32;i++){var a=2*Math.PI*i/32,px=762*Math.cos(a),py=762*Math.sin(a);x.beginPath();x.arc(800+px,800+py,9,0,7);x.fill()}
+  }else{ring(x,782,16);ring(x,757,6)}
+  x.restore()
+}
+function rectBorder(x,style,W,H,mg){
+  x.save();x.strokeStyle=x.fillStyle;
+  function box(inset,width){x.lineWidth=width;x.strokeRect(inset,inset,W-2*inset,H-2*inset)}
+  if(style==="single"){box(mg+2,2.2*PX)}
+  else if(style==="double"){box(mg+1,1.5*PX);box(mg+5*PX,1.1*PX)}
+  else if(style==="dashed"){x.setLineDash([6*PX,3.5*PX]);box(mg+2,1.5*PX);x.setLineDash([])}
+  else{
+    box(mg+1,1.7*PX);box(mg+5*PX,1*PX);
+    var r=Math.max(1.5,1.25*PX),step=12*PX;
+    for(var px=mg+8*PX;px<W-mg-6*PX;px+=step){x.beginPath();x.arc(px,mg+3*PX,r,0,7);x.fill();x.beginPath();x.arc(px,H-mg-3*PX,r,0,7);x.fill()}
+    for(var py=mg+8*PX;py<H-mg-6*PX;py+=step){x.beginPath();x.arc(mg+3*PX,py,r,0,7);x.fill();x.beginPath();x.arc(W-mg-3*PX,py,r,0,7);x.fill()}
+  }
+  x.restore()
+}
+
+function applyWear(x,W,H,value){
+  var level=Math.max(0,Math.min(100,+value||0));if(!level)return;
+  var seed=(Math.imul(W|0,374761393)^Math.imul(H|0,668265263)^Math.imul(level,2246822519))>>>0;
+  function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+  x.save();x.globalAlpha=.78;x.fillStyle=x.strokeStyle="#fff";
+  var n=Math.floor(level*22);
+  for(var i=0;i<n;i++){var px=rnd()*W,py=rnd()*H,r=.25+(level/100)*(.35+rnd()*1.25);x.beginPath();x.arc(px,py,r,0,Math.PI*2);x.fill()}
+  x.lineWidth=.35+(level/100)*.75;
+  for(var j=0;j<Math.floor(level*.55);j++){var sx=rnd()*W,sy=rnd()*H,len=1+rnd()*(1+level*.045),ang=rnd()*Math.PI;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+Math.cos(ang)*len,sy+Math.sin(ang)*len);x.stroke()}
+  x.restore()
+}
+
 /* ---------- round seal ---------- */
 function drawRound(c,st){
   var v=st.v;AF=v.afont||"aby";FS=v.fst||"d";LAT=cfLat(v.lfont);var mm=Math.max(20,+v.dia||50),S=Math.round(mm*PX);c.width=c.height=S;var x=c.getContext("2d"),k=S/1600,ink=v.ink;
-  x.fillStyle="#fff";x.fillRect(0,0,S,S);x.save();x.scale(k,k);x.fillStyle=x.strokeStyle=ink;
-  ring(x,782,16);ring(x,757,6);
+  if(!PRINT_TRANSPARENT){x.fillStyle="#fff";x.fillRect(0,0,S,S)}x.save();x.scale(k,k);x.globalAlpha=Math.max(.2,Math.min(1,(+v.opa||100)/100));x.fillStyle=x.strokeStyle=ink;
+  roundBorder(x,v.bst||"double");
   var T=lines(v.top).slice(0,v.lbl?4:3),B=lines(v.bot).slice(0,3),sst=v.sst,cen=v.cen;
   var tsp=sst?166:178,bsp=sst?160:172;
   var lim=cen==="text"?510:440,scale=(+v.tsz||100)/100;
@@ -1074,14 +1118,15 @@ function drawRound(c,st){
     x.save();x.translate(800,800);x.rotate(v.cang==="u"?-Math.PI/6:v.cang==="d"?Math.PI/6:0);x.textAlign="center";x.textBaseline="middle";x.lineJoin="round";x.lineWidth=sz/15;x.fillText(t,0,0);x.strokeText(t,0,0);
     if(v.cln!==false){x.fillRect(-300,-sz*.86,600,6);x.fillRect(-300,sz*.86-6,600,6)}x.restore()}
   else if(cen==="star"){star5(x,800,800,200)}
-  x.restore();return mm+"mm";
+  x.restore();applyWear(x,S,S,v.wear);return mm+"mm";
 }
 
 /* ---------- rectangle ---------- */
 function drawRect(c,st){
   var v=st.v;AF=v.afont||"aby";FS=v.fst||"d";LAT=cfLat(v.lfont);var wm=Math.max(20,+v.rw||67),hm=Math.max(10,+v.rh||35),W=Math.round(wm*PX),H=Math.round(hm*PX);c.width=W;c.height=H;
-  var x=c.getContext("2d"),ink=v.ink;x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle=x.strokeStyle=ink;
+  var x=c.getContext("2d"),ink=v.ink;if(!PRINT_TRANSPARENT){x.fillStyle="#fff";x.fillRect(0,0,W,H)}x.globalAlpha=Math.max(.2,Math.min(1,(+v.opa||100)/100));x.fillStyle=x.strokeStyle=ink;
   var mg=1.5*PX,mask=st.mask;
+  rectBorder(x,v.bst||"double",W,H,mg);
   if(v.dot){var dot=function(px,py){x.beginPath();x.arc(px,py,4,0,7);x.fill()};
     for(var i=mg;i<W-mg;i+=16){dot(i,mg);dot(i,H-mg)}
     for(var j=mg;j<H-mg;j+=16){dot(mg,j);dot(W-mg,j)}}
@@ -1090,7 +1135,7 @@ function drawRect(c,st){
     if(lp==="left"){lh=Math.min(H-7*PX,(x1-x0)*.45*mask.height/mask.width);var sc=lh/mask.height;lw=mask.width*sc;LG={m:mask,w:lw,h:lh};x0+=lw+3*PX}
     else{lh=H*.34;var s2=lh/mask.height;lw=mask.width*s2;if(lw>x1-x0){s2=(x1-x0)/mask.width;lw=x1-x0;lh=mask.height*s2}
       x.drawImage(tinted(mask,ink),W/2-lw/2+(+v.lx||0)*W/100,y0+(+v.ly||0)*H/100,lw,lh);y0+=lh}}
-  var n=L.length;if(!n){if(LG)x.drawImage(tinted(LG.m,ink),(W-LG.w)/2+(+v.lx||0)*W/100,H/2-LG.h/2+(+v.ly||0)*H/100,LG.w,LG.h);return wm+"x"+hm+"mm"}
+  var n=L.length;if(!n){if(LG)x.drawImage(tinted(LG.m,ink),(W-LG.w)/2+(+v.lx||0)*W/100,H/2-LG.h/2+(+v.ly||0)*H/100,LG.w,LG.h);x.globalAlpha=1;applyWear(x,W,H,v.wear);return wm+"x"+hm+"mm"}
   /* like a Word label: every line is a paragraph that wraps at the stamp width, one size for Latin, a little smaller for Amharic, tight spacing, all centred */
   var aw=x1-x0,avail=y1-y0,LH=1.1;x.textAlign="center";x.textBaseline="middle";x.lineJoin="round";
   var paras=L.map(function(t){return {t:t,s:style(t),k:isGeez(t)?.92:1,tg:hasTag(t)}});
@@ -1119,7 +1164,7 @@ function drawRect(c,st){
       l.r.forEach(function(r){x.font=cfnt(s,sz,r);var th=(FS==="r"||FS==="i")&&!r.b;x.lineWidth=Math.max(th?1:2,sz*r.k/(th?90:((r.b?700:wt(s))===400?30:28)));x.fillText(r.c,xx,yc);x.strokeText(r.c,xx,yc);xx+=x.measureText(r.c).width});yy+=h});x.textAlign="center";return}
     x.font=fnt(s,sz);x.lineWidth=Math.max(FS==="r"||FS==="i"?1:2,sz/(FS==="r"||FS==="i"?90:wt(s)===400?30:28));
     o.ls.forEach(function(l){var yc=yy+sz*LH/2;x.fillText(l,cx,yc);x.strokeText(l,cx,yc);yy+=sz*LH})});
-  return wm+"x"+hm+"mm";
+  x.globalAlpha=1;applyWear(x,W,H,v.wear);return wm+"x"+hm+"mm";
 }
 function paint(st,c){return st.mode==="round"?drawRound(c,st):drawRect(c,st)}
 
@@ -1167,6 +1212,17 @@ $("lp").addEventListener("change",function(){var big=$("lp").value!=="none",w=+$
 function szSel(){var z=$("rw").value+"x"+$("rh").value;$("rsz").value=(z==="67x35"||z==="50x20")?z:"custom"}
 ["rw","rh"].forEach(function(i){$(i).addEventListener("input",szSel)});
 $("lp").addEventListener("change",szSel);
+["opa","wear","bst"].forEach(function(id){var e=$(id);e.addEventListener("input",function(){readForm();$(id+"Txt")&&($(id+"Txt").textContent=e.value);queue()});e.addEventListener("change",function(){readForm();$(id+"Txt")&&($(id+"Txt").textContent=e.value);queue()})});
+function applyStarter(kind){
+  readForm();var s=C(),v=s.v;
+  if(kind==="corp"){s.mode="round";v.ink="#000000";v.bst="double";v.opa="100";v.wear="0";v.cen="logo";v.ring=true;v.sst=true;v.top="COMPANY NAME";v.bot="OFFICIAL SEAL";v.lbl=false;v.dot=false}
+  else if(kind==="office"){s.mode="rect";v.ink="#143a8c";v.bst="dashed";v.opa="100";v.wear="12";v.lines="OFFICE NAME\nOFFICIAL STAMP";v.lp="top";v.dot=false}
+  else if(kind==="personal"){s.mode="rect";v.ink="#000000";v.bst="ornamental";v.opa="100";v.wear="0";v.lines="FULL NAME\nTITLE / ROLE";v.lp="none";v.dot=false}
+  else if(kind==="intl"){s.mode="round";v.ink="#143a8c";v.bst="double";v.opa="100";v.wear="0";v.cen="star";v.sym="star";v.sst=true;v.top="INTERNATIONAL\nORGANIZATION";v.bot="OFFICIAL SEAL";v.lbl=true;v.dot=false}
+  else{s.mode="round";v.ink="#000000";v.bst="ornamental";v.opa="100";v.wear="8";v.cen="star";v.sym="star";v.sst=true;v.top="TRADITIONAL SEAL";v.bot="OFFICIAL MARK";v.lbl=false;v.dot=false}
+  writeForm();setModeUI();sync()
+}
+$("presetCorp").onclick=function(){applyStarter("corp")};$("presetOffice").onclick=function(){applyStarter("office")};$("presetPersonal").onclick=function(){applyStarter("personal")};$("presetIntl").onclick=function(){applyStarter("intl")};$("presetTrad").onclick=function(){applyStarter("trad")};
 function sync(){readForm();applyLbl();var s=C(),v=s.v,m=s.mode;
   var need=(m==="round"&&v.cen==="logo")||(m!=="round"&&v.lp!=="none");$("fL").classList.toggle("hide",!need);
   $("cenText").classList.toggle("hide",!(m==="round"&&v.cen==="text"));$("ring").parentNode.classList.toggle("hide",v.cen!=="logo");
@@ -1231,7 +1287,7 @@ FIELDS.forEach(function(id){
 /* ---------- downloads ---------- */
 function save(blob,name){return dl?dl.save({filename:name,data:blob}):Promise.reject({})}
 function toast(m){var t=document.createElement("div");t.setAttribute("role","alert");t.style.cssText="position:fixed;left:12px;right:12px;bottom:18px;z-index:99998;background:#b3261e;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.35)";t.textContent=m;document.body.appendChild(t);setTimeout(function(){try{t.remove()}catch(x){}},7000)}
-function fail(e){if(e&&e.code==="declined")return;toast("[v422] Saving did not work in this view"+(e&&e.message?" ("+String(e.message).slice(0,80)+")":"")+". Use Share or Send to Telegram, or open the app in Chrome.")}
+function fail(e){if(e&&e.code==="declined")return;toast("[v423] Saving did not work in this view"+(e&&e.message?" ("+String(e.message).slice(0,80)+")":"")+". Use Share or Send to Telegram, or open the app in Chrome.")}
 function busy(b,on,txt){b.disabled=on;if(txt)b.setAttribute("data-t",b.textContent),b.textContent=txt;else if(b.getAttribute("data-t")){b.textContent=b.getAttribute("data-t");b.removeAttribute("data-t")}}
 
 /* ---------- history: what was downloaded, kept in this browser ---------- */
@@ -1925,15 +1981,16 @@ function readRows(f){
   if(typeof XLSX==="undefined")return Promise.reject(new Error("The Excel reader could not load. Save your sheet as CSV and import that instead."));
   return f.arrayBuffer().then(function(ab){var wb=XLSX.read(ab,{type:"array"}),ws=wb.Sheets[wb.SheetNames[0]];return XLSX.utils.sheet_to_json(ws,{header:1,defval:"",raw:false})});
 }
-var KEYS={type:"type",ink:"ink",colour:"ink",color:"ink",diameter:"dia",diametermm:"dia",size:"dia",width:"rw",widthmm:"rw",height:"rh",heightmm:"rh",centre:"cen",center:"cen",centretext:"ct",centertext:"ct",phone:"ct"};
+var KEYS={type:"type",ink:"ink",colour:"ink",color:"ink",diameter:"dia",diametermm:"dia",size:"dia",width:"rw",widthmm:"rw",height:"rh",heightmm:"rh",centre:"cen",center:"cen",centretext:"ct",centertext:"ct",phone:"ct",name:"name",fullname:"name",person:"name"};
 function keyOf(h){var k=String(h).toLowerCase().replace(/[^a-z0-9]/g,"");if(KEYS[k])return KEYS[k];
   var m=k.match(/^(top|bottom|bot|line)(\d)$/);if(m)return (m[1]==="top"?"t":m[1]==="line"?"l":"b")+m[2];return null}
 function num(x){x=parseFloat(x);return isFinite(x)?x:null}
 function stampFromRow(base,o){
   var st=newStamp(base);st.thumb="";var v=st.v;
   var pick=function(p,n){var a=[];for(var i=1;i<=n;i++)if(o[p+i])a.push(o[p+i]);return a};
-  var tops=pick("t",4),bots=pick("b",3),ls=pick("l",6),ty=(o.type||"").toLowerCase();
-  if(/rect|square|name/.test(ty))st.mode="rect";else if(/round|seal|circle/.test(ty))st.mode="round";else if(tops.length||bots.length)st.mode="round";else if(ls.length)st.mode="rect";
+  var tops=pick("t",4),bots=pick("b",3),ls=pick("l",6),ty=(o.type||"").toLowerCase(),nm=(o.name||"").trim();
+  if(/rect|square/.test(ty))st.mode="rect";else if(/round|seal|circle/.test(ty))st.mode="round";else if(tops.length||bots.length)st.mode="round";else if(ls.length)st.mode="rect";else st.mode=base.mode||"round";
+  if(nm&&!tops.length&&!bots.length&&!ls.length){if(st.mode==="round")tops=[nm];else ls=[nm]}
   var ink=(o.ink||"").toLowerCase();if(/blue/.test(ink))v.ink="#143a8c";else if(/black/.test(ink))v.ink="#000000";
   if(num(o.dia))v.dia=Math.max(20,Math.min(120,num(o.dia)));
   if(num(o.rw))v.rw=Math.max(20,Math.min(150,num(o.rw)));
@@ -1979,8 +2036,28 @@ function linkSave(o){return new Promise(function(res){var a=document.createEleme
 function shareFile(o){var f;try{f=new File([o.data],o.filename,{type:o.data.type||"application/octet-stream"})}catch(e){return null}
   if(!navigator.share||!navigator.canShare||!navigator.canShare({files:[f]}))return null;
   return navigator.share({files:[f],title:o.filename}).then(function(){return "ok"},function(e){return e&&e.name==="AbortError"?"abort":"fail"})}
+function nativeSave(o){
+  var B=window.AndroidSave;if(!B||!o||!o.data)return Promise.reject(new Error("no native saver"));
+  return new Promise(function(res,rej){
+    var id="",blob=o.data,CH=1048576,pos=0;
+    try{id=B.begin(o.filename,blob.type||"application/octet-stream")}catch(e){}
+    if(!id){rej(new Error("no native saver"));return}
+    function bad(m){try{B.cancel(id)}catch(e){}rej(new Error(m))}
+    function step(){
+      if(pos>=blob.size){
+        window.__mstampSaved=function(i,ok){if(i!==id)return;if(ok)res();else{var e=new Error("Save cancelled");e.code="declined";rej(e)}};
+        var r="err";try{r=B.finish(id)}catch(e){}
+        if(r==="ok")res();else if(r!=="pick")rej(new Error("native save failed"));
+        return}
+      var fr=new FileReader();
+      fr.onload=function(){var d=String(fr.result),k=d.indexOf(","),ok=false;try{ok=B.append(id,d.slice(k+1))}catch(e){}
+        if(!ok){rej(new Error("native save failed"));return}pos+=CH;step()};
+      fr.onerror=function(){bad("read failed")};
+      fr.readAsDataURL(blob.slice(pos,pos+CH))}
+    step()})}
 var saveQ=Promise.resolve();
 function saveFile(o){
+  if(window.AndroidSave){var r0=saveQ.then(function(){return nativeSave(o)}).catch(function(e){if(e&&e.code==="declined")throw e;return saveDialog(o)});saveQ=r0.catch(function(){});return r0}
   if(!WV)return linkSave(o);
   var r=saveQ.then(function(){return saveDialog(o)});saveQ=r.catch(function(){});return r}
 function saveDialog(o){return new Promise(function(res){
@@ -2146,6 +2223,77 @@ document.addEventListener("keydown",function(e){
   ta.value=arr.join("\n");buildRows(id);
   var ins=bx.querySelectorAll("input");if(ins[i+1]){ins[i+1].focus();try{ins[i+1].setSelectionRange(0,0)}catch(x){}}
   fire(ta)},true);
+
+/* ---------- M Stamp local design tools ---------- */
+(function(){
+  var css=document.createElement("style");css.textContent=
+    "#mstampTemplates,#mstampPrefs,#mstampPrivacy,#mstampPrint,#mstampBatch{margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}"+
+    "#mstampTemplates .row,#mstampPrefs .row,#mstampPrivacy .row,#mstampPrint .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}"+
+    "#mstampTemplates input,#mstampTemplates select,#mstampPrefs select,#mstampPrefs input{min-height:40px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}"+
+    "#mstampTemplates button,#mstampPrefs button,#mstampPrivacy button,#mstampPrint button,#mstampBatch button{min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-weight:650;cursor:pointer}"+
+    "#mstampTemplates .row>*{flex:1;min-width:120px}#mstampTemplates p,#mstampPrefs p,#mstampPrivacy p,#mstampPrint p,#mstampBatch p{font-size:13px;line-height:1.45;margin:6px 0}"+
+    "body.mstamp-large{font-size:18px!important}body.mstamp-contrast{--line:#333;--mut:#222;--acc:#063b9d;--onacc:#fff}body.mstamp-contrast .hint{color:#222!important}body.mstamp-contrast input,body.mstamp-contrast select,body.mstamp-contrast textarea{border-color:#222!important}"+
+    "#mstampBatch select{width:100%;min-height:42px;padding:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit}#mstampBatch [aria-live]{font-weight:700}";
+  document.head.appendChild(css);
+  function el(tag,attrs,text){var x=document.createElement(tag);Object.keys(attrs||{}).forEach(function(k){if(k==="className")x.className=attrs[k];else x.setAttribute(k,attrs[k])});if(text)x.textContent=text;return x}
+  function box(id,title,desc){var x=el("section",{id:id,className:"card"});x.appendChild(el("h3",{},title));if(desc)x.appendChild(el("p",{className:"hint"},desc));return x}
+
+  /* Local editable templates; images stay on this app origin and are included in each record. */
+  var templateKey="mstamp.local.templates.v1", templates=[];
+  try{var saved=JSON.parse(localStorage.getItem(templateKey)||"[]");if(Array.isArray(saved))templates=saved.filter(function(t){return t&&t.id&&t.name&&t.stamp}).slice(0,30)}catch(e){}
+  var tbox=box("mstampTemplates","Local design templates","Templates are saved on this device in this app’s browser storage, including stamp settings and any logo used. They are not uploaded. Save, load, rename, duplicate, categorize, or delete designs here.");
+  var tname=el("input",{type:"text",id:"mstampTemplateName",maxlength:"60","aria-label":"Template name",placeholder:"Template name"});
+  var tgroup=el("select",{id:"mstampTemplateGroup","aria-label":"Template category"});
+  [["Personal","Personal"],["Corporate","Corporate"],["Official","Official"],["Traditional / International","Traditional / International"],["Other","Other"]].forEach(function(o){var op=el("option",{value:o[0]},o[1]);tgroup.appendChild(op)});
+  var ts=el("select",{id:"mstampTemplateList","aria-label":"Saved local templates"});
+  var row1=el("div",{className:"row"});row1.appendChild(tname);row1.appendChild(tgroup);tbox.appendChild(row1);
+  var row2=el("div",{className:"row"});row2.appendChild(ts);tbox.appendChild(row2);
+  var row3=el("div",{className:"row"});
+  [["mstampTemplateSave","Save current"],["mstampTemplateLoad","Load into editor"],["mstampTemplateRename","Rename / recategorize"],["mstampTemplateDuplicate","Duplicate"],["mstampTemplateDelete","Delete"]].forEach(function(a){row3.appendChild(el("button",{type:"button",id:a[0]},a[1]))});tbox.appendChild(row3);
+  var tstatus=el("p",{id:"mstampTemplateStatus",role:"status","aria-live":"polite"});tbox.appendChild(tstatus);
+  var project=document.getElementById("proj");if(project&&project.parentNode)project.parentNode.insertBefore(tbox,project.nextSibling);else document.body.appendChild(tbox);
+  function persistTemplates(){try{localStorage.setItem(templateKey,JSON.stringify(templates));return true}catch(e){tstatus.textContent="Could not save: browser storage is full. Delete unused templates or remove large logos.";return false}}
+  function renderTemplates(selectId){ts.innerHTML="";var groups={};templates.forEach(function(t){var g=t.group||"Other";(groups[g]||(groups[g]=[])).push(t)});Object.keys(groups).sort().forEach(function(g){var og=el("optgroup",{label:g});groups[g].forEach(function(t){var op=el("option",{value:t.id},t.name);og.appendChild(op)});ts.appendChild(og)});if(selectId)ts.value=selectId;var t=templates.filter(function(q){return q.id===ts.value})[0];if(t){tname.value=t.name;tgroup.value=t.group||"Other"}else if(!templates.length)tname.value=""}
+  function selectedTemplate(){return templates.filter(function(t){return t.id===ts.value})[0]||null}
+  document.getElementById("mstampTemplateSave").onclick=function(){readForm();var name=tname.value.trim()||("Stamp template "+(templates.length+1));if(templates.length>=30){tstatus.textContent="Template limit reached (30). Delete an unused template first.";return}var sn=ser(C()),image=sn.i?IM[sn.i]:null;var t={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:name,group:tgroup.value||"Other",stamp:sn,image:image};templates.unshift(t);if(persistTemplates()){renderTemplates(t.id);tstatus.textContent="Template saved locally."}};
+  document.getElementById("mstampTemplateLoad").onclick=function(){var t=selectedTemplate();if(!t)return;tname.value=t.name;tgroup.value=t.group||"Other";if(t.image&&t.stamp.i)IM[t.stamp.i]=t.image;rebuild({stamps:[t.stamp]}).then(function(r){if(!r.list.length)return;readForm();closeCrop();stamps[cur]=r.list[0];writeForm();setModeUI();sync();refreshThumbs(cur);showTab(0);tstatus.textContent="Loaded into the current stamp. You can edit it in the stamp editor."}).catch(function(){tstatus.textContent="Could not load this template."})};
+  document.getElementById("mstampTemplateRename").onclick=function(){var t=selectedTemplate();if(!t)return;t.name=tname.value.trim()||t.name;t.group=tgroup.value||"Other";if(persistTemplates()){renderTemplates(t.id);tstatus.textContent="Template renamed and recategorized."}};
+  document.getElementById("mstampTemplateDuplicate").onclick=function(){var t=selectedTemplate();if(!t)return;if(templates.length>=30){tstatus.textContent="Template limit reached (30). Delete an unused template first.";return}var d=JSON.parse(JSON.stringify(t));d.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);d.name=(tname.value.trim()||t.name)+" copy";d.group=tgroup.value||t.group||"Other";templates.unshift(d);if(persistTemplates()){renderTemplates(d.id);tname.value=d.name;tstatus.textContent="Duplicate saved. Edit it without changing the original."}};
+  document.getElementById("mstampTemplateDelete").onclick=function(){var t=selectedTemplate();if(!t)return;if(!window.confirm("Delete the local template ‘"+t.name+"’? This does not delete any account or server data."))return;templates=templates.filter(function(q){return q.id!==t.id});persistTemplates();renderTemplates();tstatus.textContent="Template deleted from this device."};
+  ts.addEventListener("change",function(){var t=selectedTemplate();if(t){tname.value=t.name;tgroup.value=t.group||"Other"}});renderTemplates();
+
+  /* Print choices apply only to downloaded individual / batch PNGs, never editor previews. */
+  var pbox=box("mstampPrint","Print PNG options","Transparent PNG keeps the stamp artwork without a white page background. Resolution is embedded as print DPI metadata; higher DPI creates larger files.");
+  var pr=el("div",{className:"row"});var pl=el("label",{for:"mstampPngDpi"},"PNG resolution (DPI)");var dpi=el("select",{id:"mstampPngDpi","aria-label":"PNG print resolution in DPI"});[[300,"300 DPI"],[600,"600 DPI"],[900,"900 DPI"],[1200,"1200 DPI"]].forEach(function(a){dpi.appendChild(el("option",{value:a[0]},a[1]))});dpi.value="600";var transLab=el("label",{className:"chk"});var trans=el("input",{type:"checkbox",id:"mstampTransparentPng"});transLab.appendChild(trans);transLab.appendChild(document.createTextNode("Transparent background"));pr.appendChild(pl);pr.appendChild(dpi);pr.appendChild(transLab);pbox.appendChild(pr);
+  var dlrow=document.getElementById("dlRow2");if(dlrow&&dlrow.parentNode)dlrow.parentNode.insertBefore(pbox,dlrow);else document.body.appendChild(pbox);
+  var baseRunKind=runKind;runKind=function(kind,list,lay,num,prog){var oldDpi=DPI,oldPx=PX,oldAlpha=PRINT_TRANSPARENT;var png=(kind==="png"||kind==="all"||kind==="zip");if(png){DPI=Math.max(72,Math.min(1200,+dpi.value||600));PX=DPI/25.4;PRINT_TRANSPARENT=!!trans.checked}var result;try{result=baseRunKind(kind,list,lay,num,prog)}catch(e){DPI=oldDpi;PX=oldPx;PRINT_TRANSPARENT=oldAlpha;throw e}return Promise.resolve(result).then(function(v){DPI=oldDpi;PX=oldPx;PRINT_TRANSPARENT=oldAlpha;return v},function(e){DPI=oldDpi;PX=oldPx;PRINT_TRANSPARENT=oldAlpha;throw e})};
+
+  /* CSV/XLSX batch review selects each generated stamp for direct editing in the existing editor. */
+  var ib=document.getElementById("imp"),istat=document.getElementById("impSt"),batch={start:0,count:0};
+  var bpanel=box("mstampBatch","Review imported stamps","Select a stamp to open it in the editor. Changes are kept with that stamp; use the existing Download all PNG / SVG choices when your batch is ready.");
+  var bstatus=el("p",{id:"mstampBatchStatus","aria-live":"polite"});var bsel=el("select",{id:"mstampBatchSelect","aria-label":"Choose imported stamp to review"});var nav=el("div",{className:"row"});var prev=el("button",{type:"button",id:"mstampBatchPrevious"},"Previous stamp");var next=el("button",{type:"button",id:"mstampBatchNext"},"Next stamp");var edit=el("button",{type:"button",id:"mstampBatchEdit"},"Edit selected in editor");nav.appendChild(prev);nav.appendChild(next);nav.appendChild(edit);bpanel.appendChild(bsel);bpanel.appendChild(nav);bpanel.appendChild(bstatus);bpanel.classList.add("hide");if(istat&&istat.parentNode)istat.parentNode.insertBefore(bpanel,istat.nextSibling);else if(ib)ib.appendChild(bpanel);
+  function batchIndex(){return Math.max(0,Math.min(batch.count-1,cur-batch.start))}
+  function reviewBatch(){bpanel.classList.toggle("hide",batch.count<1);if(batch.count<1)return;bsel.innerHTML="";for(var i=0;i<batch.count;i++){var stamp=stamps[batch.start+i];var title=stamp?selTitle(stamp):"Stamp "+(i+1);bsel.appendChild(el("option",{value:i},(i+1)+". "+title))}bsel.value=String(batchIndex());bstatus.textContent="Reviewing stamp "+(batchIndex()+1)+" of "+batch.count+". Select it, then edit in the Stamp editor.";prev.disabled=batchIndex()<=0;next.disabled=batchIndex()>=batch.count-1}
+  function chooseBatch(i){if(!batch.count)return;var ix=Math.max(0,Math.min(batch.count-1,+i||0));select(batch.start+ix);reviewBatch();var ed=document.getElementById("editorPanel");if(ed)ed.scrollIntoView({behavior:"smooth",block:"start"})}
+  bsel.addEventListener("change",function(){chooseBatch(bsel.value)});prev.onclick=function(){chooseBatch(batchIndex()-1)};next.onclick=function(){chooseBatch(batchIndex()+1)};edit.onclick=function(){chooseBatch(bsel.value)};
+  var originalImportRows=importRows;importRows=function(rows){var was=$("impMode").value,oldCount=stamps.length,result=originalImportRows(rows);batch.start=was==="add"?oldCount:0;batch.count=was==="add"?Math.max(0,stamps.length-oldCount):stamps.length;reviewBatch();return result};
+  var originalSelect=select;select=function(i){originalSelect(i);reviewBatch()};
+
+  /* Accessible preferences. Interface language is already persisted by the language selector. */
+  var pref=box("mstampPrefs","Accessibility and language","Font scaling and high contrast are saved on this device. The language selector above already remembers your choice.");
+  var sizeLab=el("label",{for:"mstampFontScale"},"Larger interface text");var size=el("select",{id:"mstampFontScale","aria-label":"Interface text size"});[["normal","Standard"],["large","Larger"]].forEach(function(a){size.appendChild(el("option",{value:a[0]},a[1]))});
+  var hi=el("input",{type:"checkbox",id:"mstampHighContrast"});var hil=el("label",{className:"chk"});hil.appendChild(hi);hil.appendChild(document.createTextNode("High contrast"));var prefrow=el("div",{className:"row"});prefrow.appendChild(sizeLab);prefrow.appendChild(size);prefrow.appendChild(hil);pref.appendChild(prefrow);
+  var prefStatus=el("p",{role:"status","aria-live":"polite"});pref.appendChild(prefStatus);var pkey="mstamp.a11y.prefs.v1";var prefs={};try{prefs=JSON.parse(localStorage.getItem(pkey)||"{}")}catch(e){};
+  function applyPrefs(){document.body.classList.toggle("mstamp-large",prefs.font==="large");document.body.classList.toggle("mstamp-contrast",!!prefs.contrast);size.value=prefs.font==="large"?"large":"normal";hi.checked=!!prefs.contrast;try{localStorage.setItem(pkey,JSON.stringify(prefs))}catch(e){} }
+  size.addEventListener("change",function(){prefs.font=size.value;applyPrefs();prefStatus.textContent="Text-size preference saved."});hi.addEventListener("change",function(){prefs.contrast=hi.checked;applyPrefs();prefStatus.textContent="Contrast preference saved."});applyPrefs();
+  var tabs=document.getElementById("setOpt")||document.getElementById("proj");if(tabs&&tabs.parentNode)tabs.parentNode.insertBefore(pref,tabs.nextSibling);else document.body.appendChild(pref);
+
+  /* On-device data notice and explicit clear action. The app reloads to discard in-memory auth state. */
+  var privacy=box("mstampPrivacy","On-device privacy","This app stores authentication session data, recent export history, saved logo images, local templates, and interface preferences in this app’s browser storage. Authentication is used to access the configured Supabase service; local designs are not sent unless you explicitly export or upload them. Clearing this data signs you out and removes local designs/preferences only; it does not delete your Supabase account, purchases, or server records.");
+  var clearBtn=el("button",{type:"button",id:"mstampClearLocalData"},"Clear local app data and sign out");var prline=el("div",{className:"row"});prline.appendChild(clearBtn);privacy.appendChild(prline);var privacyStatus=el("p",{id:"mstampPrivacyStatus",role:"status","aria-live":"polite"});privacy.appendChild(privacyStatus);
+  var setbox=document.getElementById("setOpt");if(setbox&&setbox.parentNode)setbox.parentNode.appendChild(privacy);else pref.parentNode.appendChild(privacy);
+  clearBtn.onclick=function(){if(!window.confirm("Clear local templates, logos, export history, preferences and authentication session for this app on this device? This will sign you out. It will not delete your Supabase account or server data."))return;try{localStorage.clear();sessionStorage.clear();privacyStatus.textContent="Local data cleared. Reloading and signing out…";setTimeout(function(){location.reload()},50)}catch(e){privacyStatus.textContent="Could not clear browser storage. Check the WebView storage permissions."}};
+})();
 })();
 
 </script>
@@ -2635,4 +2783,19 @@ function n(){var k=st.querySelectorAll("[data-i]").length;sm.textContent="Stamps
 n();if(window.MutationObserver)new MutationObserver(n).observe(st,{childList:true});
 })();
 </script>
+<script id="mstamp-i18n">
+(function(){
+  var D={
+    om:{"Language":"Afaan","Design":"Bocuu","Sheet":"Fuula","Files":"Faayilota","Settings":"Qindaa'ina","Start with":"Jalqabi","Round seal":"Chaappaa geengoo","Rectangle stamp":"Chaappaa rog-afur","Stamp editor":"Gulaalaa chaappaa","Collapse editor":"Gulaalaa cufi","Ink":"Halluu","Diameter (mm)":"Bal'ina (mm)","Rectangle size":"Hamma chaappaa rog-afur","Width × height (mm)":"Bal'ina × dheerina (mm)","Border style":"Akkataa qarqaraa","Single":"Tokko","Double":"Lama","Dashed":"Sarara ciccitaa","Ornamental":"Miidhagaa","Ink opacity (":"Cimina halluu (","Grunge / wear (":"Uffata dulloome (","Starter seal presets":"Fakkeenya chaappaa","Corporate seal":"Chaappaa dhaabbataa","Official office":"Chaappaa waajjiraa","Personal seal":"Chaappaa dhuunfaa","International seal":"Chaappaa idil-addunyaa","Traditional-style seal":"Chaappaa aadaa","Many stamps from Excel / CSV":"Chaappaa hedduu Excel / CSV irraa","Excel (.xlsx) or CSV file":"Faayila Excel (.xlsx) ykn CSV","When importing":"Yeroo galchitu","Replace my current stamps":"Chaappaa koo bakka buusi","Add to my current stamps":"Chaappaa koo irratti dabali","Download template":"Unkaa buusi","Font style":"Akkataa qubee","Upload font":"Fonti olkaa'i","Text size (%)":"Hamma barruu (%)","Lines":"Sarara","Logo position":"Iddoo asxaa","Logo image":"Suuraa asxaa","Centre":"Giddugala","Centre text":"Barruu giddugalaa","Choose logo":"Asxaa filadhu","Built-in logos":"Asxaa keessaa","More: Font and size":"Dabalata: fonti fi hamma","This stamp: PNG (600 dpi)":"Chaappaa kana: PNG (600 dpi)","This stamp: SVG (vector)":"Chaappaa kana: SVG (veektara)","Download all (PNG)":"Hunda buusi (PNG)","Download all (SVG)":"Hunda buusi (SVG)","Open project":"Pirojektii bani","Save project file":"Pirojektii olkaa'i","Top lines (Oromo / English)":"Sarara gubbaa (Afaan Oromoo / Ingiliffaa)","Bottom lines (Amharic)":"Sarara jalaa (Amaarikii)","Black":"Gurraacha","Blue":"Buluu"},
+    am:{"Language":"ቋንቋ","Design":"ንድፍ","Sheet":"ሉህ","Files":"ፋይሎች","Settings":"ቅንብሮች","Start with":"በዚህ ይጀምሩ","Round seal":"ክብ ማህተም","Rectangle stamp":"አራት ማዕዘን ማህተም","Stamp editor":"የማህተም አርታዒ","Collapse editor":"አርታዒውን ዝጋ","Ink":"ቀለም","Diameter (mm)":"ዲያሜትር (ሚሜ)","Rectangle size":"የአራት ማዕዘን መጠን","Width × height (mm)":"ስፋት × ቁመት (ሚሜ)","Border style":"የድንበር ቅጥ","Single":"ነጠላ","Double":"ድርብ","Dashed":"የተቆራረጠ","Ornamental":"ጌጣጌጥ ያለው","Ink opacity (":"የቀለም ግልጽነት (","Grunge / wear (":"የተበላሸ ውጤት (","Starter seal presets":"የማህተም ቅድመ አቀማመጦች","Corporate seal":"የድርጅት ማህተም","Official office":"የቢሮ ማህተም","Personal seal":"የግል ማህተም","International seal":"ዓለም አቀፍ ማህተም","Traditional-style seal":"ባህላዊ ቅጥ ማህተም","Many stamps from Excel / CSV":"ብዙ ማህተሞች ከExcel / CSV","Excel (.xlsx) or CSV file":"Excel (.xlsx) ወይም CSV ፋይል","When importing":"ሲያስገቡ","Replace my current stamps":"ያሉትን ማህተሞች ተካ","Add to my current stamps":"ከያሉት ማህተሞች ጋር ጨምር","Download template":"አብነት አውርድ","Font style":"የፊደል ቅጥ","Upload font":"ፊደል ጫን","Text size (%)":"የጽሑፍ መጠን (%)","Lines":"መስመሮች","Logo position":"የአርማ ቦታ","Logo image":"የአርማ ምስል","Centre":"መሃል","Centre text":"የመሃል ጽሑፍ","Choose logo":"አርማ ይምረጡ","Built-in logos":"አብሮ የተካተቱ አርማዎች","More: Font and size":"ተጨማሪ፦ ፊደል እና መጠን","This stamp: PNG (600 dpi)":"ይህ ማህተም፦ PNG (600 dpi)","This stamp: SVG (vector)":"ይህ ማህተም፦ SVG (ቬክተር)","Download all (PNG)":"ሁሉንም አውርድ (PNG)","Download all (SVG)":"ሁሉንም አውርድ (SVG)","Open project":"ፕሮጀክት ክፈት","Save project file":"የፕሮጀክት ፋይል አስቀምጥ","Top lines (Oromo / English)":"የላይኛው መስመር (ኦሮምኛ / እንግሊዝኛ)","Bottom lines (Amharic)":"የታችኛው መስመር (አማርኛ)","Black":"ጥቁር","Blue":"ሰማያዊ"}
+  };
+  var sel=document.getElementById("uiLang"),lang="en",timer=0;
+  function walk(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){if(n.parentElement&&/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName))continue;if(!Object.prototype.hasOwnProperty.call(n,"__mstampBase"))n.__mstampBase=n.nodeValue;var b=n.__mstampBase,k=b.trim(),t=(D[lang]||{})[k];if(t!==undefined){var a=b.indexOf(k);n.nodeValue=b.slice(0,a)+t+b.slice(a+k.length)}else if(lang==="en")n.nodeValue=b}}
+  function apply(){document.documentElement.lang=lang;walk(document.body)}
+  try{lang=localStorage.getItem("mstamp-ui-lang")||"en"}catch(e){lang="en"}if(!D[lang]&&lang!=="en")lang="en";sel.value=lang;apply();
+  sel.addEventListener("change",function(){lang=sel.value;try{localStorage.setItem("mstamp-ui-lang",lang)}catch(e){}apply()});
+  new MutationObserver(function(){clearTimeout(timer);timer=setTimeout(function(){walk(document.body)},30)}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
 </body></html>
